@@ -286,7 +286,7 @@ fn Home() -> impl IntoView {
                 <p>
                     "I occasionally write about "
                     <A href="/writing">"open source, technology, events"</A>
-                    ", and things I find interesting along the way. Outside of tech, I'm usually learning Spanish, playing badminton, and talking to interesting people."
+                    ", and things I find interesting along the way. Outside of tech, I'm usually learning Spanish, playing badminton, watching series/movies, and talking to interesting people."
                 </p>
                 <p>
                     <em>{format!("Last updated on {}.", LAST_UPDATED)}</em>

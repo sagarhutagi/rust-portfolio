@@ -22,7 +22,7 @@
 ## Profile & Approach
 I'm a Computer Science and AI/ML student at PES University, Bengaluru. I've been using Linux and open-source software for years, exploring different Linux distributions and digging into how software and hardware work beneath the surface rather than only using high-level tools.
 
-My work spans software development, local AI tooling, developer utilities, privacy-preserving web apps, and experimenting with hardware. Outside of tech, I'm usually learning Spanish, playing badminton, and talking to interesting people.
+My work spans software development, local AI tooling, developer utilities, privacy-preserving web apps, and experimenting with hardware. Outside of tech, I'm usually learning Spanish, playing badminton, watching series/movies, and talking to interesting people.
 
 ### Core Technical Interests
 - Systems programming and Linux
