@@ -795,26 +795,45 @@ fn WritingPage() -> impl IntoView {
 
     view! {
         <Title text="Writing — Sagar Hutagi"/>
-        <section class="recent-posts writing-archive">
-            <h1 class="big">"Writing"</h1>
-            <p class="writing-intro">
+        <article class="post">
+            <div class="mast">
+                <h1 class="title">"Writing"</h1>
+            </div>
+
+            <p>
                 "Occasional notes on open-source events, hardware experiments, and software."
             </p>
-            <ul>
+
+            <ul class="projects">
                 {blog_posts()
                     .into_iter()
                     .map(|b| {
                         let href = format!("/blog/{}", b.id);
+                        let tags_joined = b.tags.join(", ");
                         view! {
                             <li>
-                                <span class="date">{b.date}</span>
-                                <A href=href>{b.title}</A>
+                                <div class="desc">
+                                    <h3>
+                                        <A href=href.clone()>{b.title}</A>
+                                    </h3>
+                                    <p>{b.summary}</p>
+                                    <div class="proj-meta-line">
+                                        <span>{format!("{} · {}", b.date, b.read_time)}</span>
+                                        <span>" · "</span>
+                                        <span class="tags">{tags_joined}</span>
+                                    </div>
+                                </div>
+                                <div class="thumb">
+                                    <A href=href>
+                                        <img src=b.cover_image alt=b.title loading="lazy" decoding="async"/>
+                                    </A>
+                                </div>
                             </li>
                         }
                     })
                     .collect_view()}
             </ul>
-        </section>
+        </article>
     }
 }
 

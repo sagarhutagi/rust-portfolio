@@ -263,8 +263,8 @@ code {
 .photo img {
     border-radius: 100%;
     display: inline-block;
-    width: 234px;
-    height: 234px;
+    width: 270px;
+    height: 270px;
     object-fit: cover;
     object-position: center top;
 }
@@ -724,66 +724,81 @@ code {
    RESPONSIVE
 ───────────────────────────── */
 
-@media (max-width: 960px) {
-    .wrap {
-        padding: 54px 44px;
+@media screen and (min-width: 1800px) {
+    html,
+    body {
+        font-size: 26px;
+        line-height: 1.4;
     }
 
-    .slideshow {
-        margin: 28px -44px 10px -44px;
-        width: calc(100% + 88px);
-    }
-
-    .half {
-        max-width: 100%;
+    .container {
+        max-width: 1300px;
     }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 925px) {
     html,
     body {
         font-size: 20px;
+        line-height: 1.4em;
     }
 
     .wrap {
-        padding: 32px 22px;
+        padding: 30px 15px;
     }
 
     .header {
-        margin-bottom: 42px;
+        display: block;
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .header .logo {
+        margin-bottom: 14px;
     }
 
     .header .nav {
-        width: 100%;
-        justify-content: flex-start;
-        text-align: left;
-        gap: 10px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        text-align: center;
     }
 
     .header .nav a,
     .theme-toggle {
         margin-left: 0;
+        margin-inline: 4px;
+        font-size: 0.85rem;
     }
 
     .slogan {
+        text-align: center;
         margin-bottom: 28px;
     }
 
     .photo {
         float: none;
-        text-align: left;
+        text-align: center;
         margin: 0 0 24px 0;
     }
 
     .photo img {
-        width: 164px;
-        height: 164px;
+        width: 220px;
+        height: 220px;
+    }
+
+    .half {
+        max-width: none;
     }
 
     .slideshow {
-        margin: 24px -22px 6px -22px;
-        width: calc(100% + 44px);
-        max-height: 300px;
+        margin: 20px -15px 6px -15px;
+        width: calc(100% + 30px);
+        max-height: 290px;
     }
 
     .recent-posts li {
@@ -798,13 +813,19 @@ code {
     }
 
     .projects li {
-        flex-direction: column;
-        gap: 14px;
+        display: block;
+        margin-bottom: 2.5em;
     }
 
     .projects .thumb {
         width: 100%;
         text-align: left;
+        margin-top: 14px;
+    }
+
+    .projects .thumb img {
+        max-height: 220px;
+        object-position: left;
     }
 
     .gallery-grid,
@@ -820,6 +841,18 @@ code {
     .pag-next,
     .pag-all {
         text-align: left;
+    }
+}
+
+@media (max-width: 500px) {
+    html,
+    body {
+        font-size: 18px;
+        line-height: 1.45em;
+    }
+
+    .header .nav a {
+        font-size: 0.82rem;
     }
 }
 
