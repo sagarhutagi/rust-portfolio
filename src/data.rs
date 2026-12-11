@@ -154,7 +154,7 @@ pub fn experiences() -> Vec<Experience> {
             period: "May 2026 – Nov 2026",
             location: "Remote",
             summary: "Contributor",
-            link: None,
+            link: Some("https://gssoc.girlscript.org/"),
             roles: &[RoleEntry {
                 title: "Contributor",
                 period: "May 2026 – Nov 2026",
@@ -194,6 +194,7 @@ pub struct Achievement {
     pub category: &'static str,
     pub context: &'static str,
     pub detail: &'static str,
+    pub link: Option<&'static str>,
 }
 
 pub fn achievements() -> Vec<Achievement> {
@@ -203,18 +204,21 @@ pub fn achievements() -> Vec<Achievement> {
             category: "Selection",
             context: "May 2026 – Nov 2026 · Remote",
             detail: "Selected as a Contributor for GirlScript Summer of Code 2026.",
+            link: Some("https://gssoc.girlscript.org/"),
         },
         Achievement {
             title: "Kodikon 6.0",
             category: "Leadership",
             context: "with The Embrione team",
             detail: "Hosted Kodikon 6.0 with The Embrione team and led the tech team as Tech Head.",
+            link: Some("https://www.embrionepes.in/kodikon-6"),
         },
         Achievement {
             title: "Delta Time Game Jam (9 Lives)",
             category: "Award",
             context: "PES University EC Campus · 48-hour hackathon",
             detail: "Placed 1st in Art and 3rd overall for the 2D puzzle-platformer 9 Lives.",
+            link: None,
         },
     ]
 }

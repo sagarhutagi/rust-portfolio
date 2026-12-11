@@ -417,7 +417,16 @@ fn Home() -> impl IntoView {
                             <li>
                                 <span class="date meta-col">{a.category}</span>
                                 <span class="proj-entry">
-                                    <strong>{a.title}</strong>
+                                    {match a.link {
+                                        Some(url) => view! {
+                                            <strong>
+                                                <a href=url target="_blank" rel="noopener noreferrer">{a.title}</a>
+                                            </strong>
+                                        }.into_any(),
+                                        None => view! {
+                                            <strong>{a.title}</strong>
+                                        }.into_any(),
+                                    }}
                                     <span class="proj-sep">" — "</span>
                                     <span class="proj-short">{a.detail}</span>
                                 </span>
@@ -1099,6 +1108,11 @@ fn AiPage() -> impl IntoView {
                                     <strong>{format!("[{}] {}", a.category, a.title)}</strong>
                                     " (" {a.context} ") — "
                                     {a.detail}
+                                    {a.link.map(|url| view! {
+                                        <span>" ["</span>
+                                        <a href=url target="_blank" rel="noopener noreferrer">{url}</a>
+                                        <span>"]"</span>
+                                    })}
                                 </li>
                             }
                         })

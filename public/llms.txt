@@ -50,13 +50,13 @@ Computer Science and AI/ML undergraduate at PES University, Bengaluru. Long-time
 - **[PES OS](https://pes-opensource.vercel.app/showcase/projects/)** (May 2026 – Present): Technical Core (Sep 2026 – Present), FOPS Member (May 2026 – Present), Internal Community Member (May – Sep 2026).
 - **[The Embrione](https://www.embrionepes.in/)** (Sep 2025 – Present): Tech Head (Apr 2026 – Present), Event Manager (Nov 2025 – Present), Web Developer (Sep 2025 – Apr 2026, MERN Stack).
 - **[G Cube](https://g-cube.vercel.app/)** (Feb 2026 – Present): Game Programmer (Feb 2026 – Present), Event Manager (Mar 2026 – Present), Web Developer (Feb 2026 – Present).
-- **GirlScript Summer of Code** (May 2026 – Nov 2026): Contributor (Remote).
+- **[GirlScript Summer of Code](https://gssoc.girlscript.org/)** (May 2026 – Nov 2026): Contributor (Remote).
 - **Google Developer Student Clubs** (Feb 2026 – Oct 2026): Technical Member.
 - **[Aatmatrisha 2026](https://aatmatrisha.com)** (Feb 2026 – Apr 2026): Tech Volunteer — Databases & Web Hosting.
 
 ## Achievements & Events
-- [Selection] GirlScript Summer of Code 2026 — Contributor (May 2026 – Nov 2026).
-- [Leadership] Kodikon 6.0 — Hosted Kodikon 6.0 with The Embrione team and led the tech team as Tech Head.
+- [Selection] [GirlScript Summer of Code 2026](https://gssoc.girlscript.org/) — Contributor (May 2026 – Nov 2026).
+- [Leadership] [Kodikon 6.0](https://www.embrionepes.in/kodikon-6) — Hosted Kodikon 6.0 with The Embrione team and led the tech team as Tech Head.
 - [Award] Delta Time Game Jam — 1st in Art, 3rd overall (*9 Lives*).
 
 ## Writing

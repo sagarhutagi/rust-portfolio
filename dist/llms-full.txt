@@ -60,7 +60,7 @@ Note: These represent active areas of study and experimentation rather than clai
   - Game Programmer (Feb 2026 – Present)
   - Event Manager (Mar 2026 – Present; On-site)
   - Web Developer (Feb 2026 – Present; Hybrid)
-- **GirlScript Summer of Code** (May 2026 – Nov 2026 · Remote)
+- **GirlScript Summer of Code** (https://gssoc.girlscript.org/ · May 2026 – Nov 2026 · Remote)
   - Contributor (Part-time)
 - **Google Developer Student Clubs** (Feb 2026 – Oct 2026 · Bengaluru, Karnataka, India)
   - Technical Member (Part-time)
@@ -70,8 +70,8 @@ Note: These represent active areas of study and experimentation rather than clai
 ---
 
 ## Achievements & Events
-- **Selection — GirlScript Summer of Code 2026**: Selected as a Contributor for GirlScript Summer of Code 2026 (May 2026 – Nov 2026).
-- **Leadership — Kodikon 6.0**: Hosted Kodikon 6.0 with The Embrione team and led the tech team as Tech Head.
+- **Selection — GirlScript Summer of Code 2026** (https://gssoc.girlscript.org/): Selected as a Contributor for GirlScript Summer of Code 2026 (May 2026 – Nov 2026).
+- **Leadership — Kodikon 6.0** (https://www.embrionepes.in/kodikon-6): Hosted Kodikon 6.0 with The Embrione team and led the tech team as Tech Head.
 - **Award — Delta Time Game Jam (PES University EC Campus)**: Placed 1st in Art and 3rd overall for the 48-hour puzzle-platformer *9 Lives*.
 
 ---
