@@ -128,12 +128,6 @@ fn SiteFooter() -> impl IntoView {
             <a href=LINKEDIN_URL target="_blank" rel="noopener noreferrer">"LinkedIn"</a>
             " · "
             <a href=format!("mailto:{}", EMAIL)>{EMAIL}</a>
-            " · "
-            <A href="/ai">"For AI / Crawlers"</A>
-            " · "
-            <a href="/llms.txt">"llms.txt"</a>
-            " · "
-            <a href="/llms-full.txt">"llms-full.txt"</a>
         </footer>
     }
 }
