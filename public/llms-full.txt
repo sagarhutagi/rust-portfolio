@@ -36,7 +36,7 @@ My work spans software development, local AI tooling, developer utilities, priva
 
 ---
 
-## Currently Exploring (Active Learning Directions)
+## Interests & Focus Areas
 Note: These represent active areas of study and experimentation rather than claims of senior/professional expertise or completed work.
 
 - **Systems programming**: Linux internals, operating systems, networking, and low-level software.

@@ -358,9 +358,8 @@ fn Home() -> impl IntoView {
             </ul>
         </section>
 
-        <section class="recent-posts" aria-labelledby="exploring-heading">
-            <h2 id="exploring-heading">"Currently exploring"</h2>
-            <p class="section-note">"Areas I am actively studying and experimenting with, separate from finished builds."</p>
+        <section class="recent-posts" aria-labelledby="interests-heading">
+            <h2 id="interests-heading">"Interests"</h2>
             <ul>
                 {exploring_list
                     .into_iter()
@@ -920,7 +919,7 @@ fn AiPage() -> impl IntoView {
 
     let canonical = format!("{}/ai", SITE_URL);
     let title = "Machine-Readable Portfolio Index (AI / Crawlers) — Sagar Hutagi";
-    let desc = "Structured, factual summary of Sagar Hutagi's profile, education, technical interests, currently exploring areas, ranked projects, achievements, writing, and crawler endpoints.";
+    let desc = "Structured, factual summary of Sagar Hutagi's profile, education, technical interests, focus areas, ranked projects, achievements, writing, and crawler endpoints.";
     let json_ld = collection_json_ld("ProfilePage", title, "/ai", desc);
 
     let ranked_projects = projects();
@@ -990,8 +989,8 @@ fn AiPage() -> impl IntoView {
                         .collect_view()}
                 </ul>
 
-                <h2>"4. Currently Exploring (Active Learning Directions)"</h2>
-                <p>"Distinct from completed or shipped projects below; these reflect current study and experimentation."</p>
+                <h2>"4. Focus Areas (Active Learning)"</h2>
+                <p>"Distinct from completed or shipped projects below; these reflect active study and experimentation."</p>
                 <ul>
                     {exploring_list
                         .into_iter()

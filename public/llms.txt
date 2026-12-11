@@ -28,7 +28,7 @@ Computer Science and AI/ML undergraduate at PES University, Bengaluru. Long-time
 - Web and application development
 - Embedded systems and hardware experimentation
 
-## Currently Exploring (Active Learning Directions)
+## Interests & Focus Areas
 - Systems programming: Linux internals, operating systems, networking, and low-level software.
 - AI: Local LLMs, AI agents, NLP, and practical machine learning.
 - Open source: Contributing to established software projects and understanding large codebases.
