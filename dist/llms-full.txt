@@ -165,7 +165,24 @@ Note: These represent active areas of study and experimentation rather than clai
   - Waterproofing and testing sensor thresholds, bilge pumping, and propulsion control directly on water.
 - **Technical Concepts Demonstrated**: Embedded sensor-actuator loops; Ultrasonic obstacle avoidance; Solar-charged DC power systems; Hardware-software integration.
 
-### 6. Black Hole
+### 6. sagarhutagi.tech (Rust Portfolio)
+- **Status**: Active / Open Source
+- **Canonical URL**: https://sagarhutagi.tech/project/rust-portfolio
+- **Live URL**: https://sagarhutagi.tech
+- **Repository**: https://github.com/sagarhutagi/rust-portfolio
+- **Technologies**: Rust, Leptos, WebAssembly, Cloudflare Workers
+- **Short Description**: Minimalist personal website compiled to WebAssembly (~495 KB) with Rust and Leptos, featuring client-side routing, Schema.org JSON-LD, `/ai`, `/llms.txt`, and `/llms-full.txt`.
+- **Problem Being Solved**: Client-side Rust/WASM SPAs are often difficult for search engines and non-JavaScript AI crawlers to parse accurately without losing clean editorial UX.
+- **Architecture & Implementation**: Leptos 0.8 CSR WebAssembly application backed by a single-source-of-truth Rust data module, deployed via Trunk on Cloudflare Workers Static Assets with SPA fallback.
+- **Engineering Decisions**:
+  - Centralized profile, project, writing, and role metadata in a single Rust module driving UI routes and per-page Schema.org JSON-LD.
+  - Paired the WASM SPA with static `/llms.txt`, `/llms-full.txt`, `/sitemap.xml`, and `/ai` endpoints so non-JS HTTP crawlers can read full context directly.
+  - Configured release symbol stripping (`strip = "symbols"`) in `Cargo.toml` to keep the compiled WebAssembly binary compact (~495 KB).
+- **Technical Challenges**:
+  - Keeping client-side route metadata, JSON-LD entities, and static crawler text synchronized with zero server-side rendering.
+- **Technical Concepts Demonstrated**: Rust to WebAssembly (WASM) frontend compilation with Leptos; Technical SEO, Schema.org JSON-LD, and LLM crawler discoverability; Cloudflare Workers Static Assets SPA routing.
+
+### 7. Black Hole
 - **Status**: Completed / Open Source
 - **Canonical URL**: https://sagarhutagi.tech/project/black-hole
 - **Repository**: https://github.com/sagarhutagi/blackhole
@@ -181,7 +198,7 @@ Note: These represent active areas of study and experimentation rather than clai
   - Synchronizing real-time presence, hashtag group feeds, and reaction counts cleanly with ephemeral midnight purge behavior.
 - **Technical Concepts Demonstrated**: Realtime publish-subscribe web architecture; PostgreSQL and Supabase Realtime; Ephemeral data lifecycle design.
 
-### 7. 9 Lives
+### 8. 9 Lives
 - **Status**: Completed (48h Game Jam · 1st in Art, 3rd Overall)
 - **Canonical URL**: https://sagarhutagi.tech/project/9-lives
 - **Technologies**: Game Dev, Level Design, 48h Jam, 1st in Art
@@ -195,9 +212,11 @@ Note: These represent active areas of study and experimentation rather than clai
   - Designing puzzle levels that remain solvable and intuitive across sequential gravity and vision modifier states under a 48-hour time constraint.
 - **Technical Concepts Demonstrated**: Gameplay mechanics and state-modifier programming; Puzzle level design; Rapid prototyping under jam constraints.
 
-### 8. Notes App
+### 9. Notes App
 - **Status**: Completed
 - **Canonical URL**: https://sagarhutagi.tech/project/notes-app
+- **Live URL**: https://sagarhutagi.vercel.app/notes
+- **Repository**: https://github.com/sagarhutagi/portfolio
 - **Technologies**: Obsidian, PDF, Web App
 - **Short Description**: Study platform for publishing Obsidian-authored notes as subject-categorized PDFs with in-browser reading and comment threads.
 - **Problem Being Solved**: Students sharing Markdown/Obsidian study notes needed a central, subject-organized place to read notes directly in the browser and discuss topics per document.

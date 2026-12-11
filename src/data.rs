@@ -519,8 +519,40 @@ pub fn projects() -> Vec<Project> {
             ],
         },
         Project {
-            id: "black-hole",
+            id: "rust-portfolio",
             index: "06",
+            title: "sagarhutagi.tech (Rust Portfolio)",
+            short_desc: "Personal portfolio compiled to WebAssembly with Rust + Leptos and crawler endpoints.",
+            summary: "Minimalist personal website compiled to WebAssembly (~495 KB) with Rust and Leptos, featuring client-side routing, Schema.org JSON-LD, /ai, /llms.txt, and /llms-full.txt.",
+            status: "Active / Open Source",
+            schema_type: "SoftwareApplication",
+            application_category: "WebApplication",
+            operating_system: Some("Web (WebAssembly)"),
+            problem: "Client-side Rust/WASM SPAs are often difficult for search engines and non-JavaScript AI crawlers to parse accurately without losing clean editorial UX.",
+            architecture: "Leptos 0.8 CSR WebAssembly application backed by a single-source-of-truth Rust data module, deployed via Trunk on Cloudflare Workers Static Assets with SPA fallback.",
+            engineering_decisions: &[
+                "Centralized profile, project, writing, and role metadata in a single Rust module driving UI routes and per-page Schema.org JSON-LD.",
+                "Paired the WASM SPA with static /llms.txt, /llms-full.txt, /sitemap.xml, and /ai endpoints so non-JS HTTP crawlers can read full context directly.",
+                "Configured release symbol stripping (strip = \"symbols\") in Cargo.toml to keep the compiled WebAssembly binary compact (~495 KB).",
+            ],
+            technical_challenges: &[
+                "Keeping client-side route metadata, JSON-LD entities, and static crawler text synchronized with zero server-side rendering.",
+            ],
+            concepts: &[
+                "Rust to WebAssembly (WASM) frontend compilation with Leptos",
+                "Technical SEO, Schema.org JSON-LD, and LLM crawler discoverability",
+                "Cloudflare Workers Static Assets SPA routing",
+            ],
+            live_url: Some("https://sagarhutagi.tech"),
+            live_label: Some("Visit Site ↗"),
+            code_url: Some("https://github.com/sagarhutagi/rust-portfolio"),
+            cover_image: "/og-image.jpg",
+            tags: &["Rust", "Leptos", "WebAssembly", "Cloudflare Workers"],
+            images: &["/og-image.jpg"],
+        },
+        Project {
+            id: "black-hole",
+            index: "07",
             title: "Black Hole",
             short_desc: "Anonymous real-time campus discussion board with midnight purges.",
             summary: "Anonymous campus social feed with randomized per-session handles, hashtag channels, and automated midnight IST thread wipes.",
@@ -560,7 +592,7 @@ pub fn projects() -> Vec<Project> {
         },
         Project {
             id: "9-lives",
-            index: "07",
+            index: "08",
             title: "9 Lives",
             short_desc: "48h game jam puzzle-platformer where each death unlocks a new ability (1st in Art).",
             summary: "Built in 48 hours for the Delta Time game jam at PESU EC Campus: sacrificing lives grants gravity or vision modifiers needed to solve levels. Placed 1st in Art and 3rd overall.",
@@ -582,9 +614,9 @@ pub fn projects() -> Vec<Project> {
                 "Puzzle level design",
                 "Rapid prototyping under jam constraints",
             ],
-            live_url: None,
-            live_label: None,
-            code_url: None,
+            live_url: Some("https://sagarhutagi.vercel.app/notes"),
+            live_label: Some("View Live ↗"),
+            code_url: Some("https://github.com/sagarhutagi/portfolio"),
             cover_image: "/images/9%20Lives/1776928935761.webp",
             tags: &["Game Dev", "Level Design", "48h Jam", "1st in Art"],
             images: &[
@@ -597,7 +629,7 @@ pub fn projects() -> Vec<Project> {
         },
         Project {
             id: "notes-app",
-            index: "08",
+            index: "09",
             title: "Notes App",
             short_desc: "Subject-indexed study archive for Obsidian-authored PDF notes.",
             summary: "Study platform for publishing Obsidian-authored notes as subject-categorized PDFs with in-browser reading and comment threads.",
@@ -619,9 +651,9 @@ pub fn projects() -> Vec<Project> {
                 "Embedded browser document viewing",
                 "Subject taxonomy and threaded peer discussion",
             ],
-            live_url: None,
-            live_label: None,
-            code_url: None,
+            live_url: Some("https://sagarhutagi.vercel.app/notes"),
+            live_label: Some("View Live ↗"),
+            code_url: Some("https://github.com/sagarhutagi/portfolio"),
             cover_image: "/images/Notes%20App/1771657347988-vspt6p.webp",
             tags: &["Obsidian", "PDF", "Web App"],
             images: &[
@@ -802,7 +834,7 @@ mod tests {
     #[test]
     fn projects_are_unique_and_ranked() {
         let list = projects();
-        assert_eq!(list.len(), 8);
+        assert_eq!(list.len(), 9);
         assert_eq!(list[0].id, "encrypted-chat");
         assert_eq!(list[1].id, "gimmewifi");
         for (idx, p) in list.iter().enumerate() {
