@@ -1,23 +1,18 @@
 use leptos::ev;
 use leptos::prelude::*;
-use leptos_meta::{provide_meta_context, Link, Meta, Title};
+use leptos_meta::{provide_meta_context, Link, Meta, Script, Title};
 use leptos_router::{
     components::{Route, Router, Routes, A},
     hooks::{use_location, use_params_map},
     ParamSegment, StaticSegment,
 };
 
-// ─────────────────────────────
-// CONTACT LINKS
-// ─────────────────────────────
-
-const GITHUB_URL: &str = "https://github.com/sagarhutagi";
-const LINKEDIN_URL: &str = "https://linkedin.com/in/sagarhutagi";
-const PESU_URL: &str = "https://pes.edu";
-const EMAIL: &str = "sagarmh6364@gmail.com";
-
-#[derive(Clone, Copy)]
-struct ThemeState(RwSignal<bool>);
+use crate::data::{
+    achievements, blog_json_ld, blog_posts, collection_json_ld, currently_exploring, experiences,
+    find_blog_post, find_project, get_adjacent_projects, project_json_ld, projects,
+    APPROACH_SUMMARY, CORE_INTERESTS, EMAIL, GITHUB_URL, IDENTITY, LAST_UPDATED, LINKEDIN_URL,
+    LOCATION, NAME, ROLE, SITE_URL, UNIVERSITY_NAME, UNIVERSITY_URL,
+};
 
 fn scroll_to_top() {
     if let Some(window) = web_sys::window() {
@@ -25,382 +20,8 @@ fn scroll_to_top() {
     }
 }
 
-// ─────────────────────────────
-// BLOG POSTS
-// ─────────────────────────────
-
-#[derive(Clone)]
-pub struct BlogPost {
-    pub id: &'static str,
-    pub title: &'static str,
-    pub date: &'static str,
-    pub read_time: &'static str,
-    pub summary: &'static str,
-    pub medium_url: &'static str,
-    pub cover_image: &'static str,
-    pub tags: &'static [&'static str],
-    pub content_html: &'static str,
-}
-
-pub fn blog_posts() -> Vec<BlogPost> {
-    vec![BlogPost {
-        id: "my-first-foss-event-indiafoss-26",
-        title: "My First FOSS Event: IndiaFOSS ‘26",
-        date: "02 Oct 2026",
-        read_time: "3 min read",
-        summary: "Two days at NIMHANS Convention Centre—side-channel AES extraction with ChipWhisperer, hardware stalls, and meeting Kailash Nadh.",
-        medium_url: "https://medium.com/@sagarmh6364/my-first-foss-event-indiafoss-26-1271809c0335",
-        cover_image: "/images/blogs/indiafoss-26/team_kailash.webp",
-        tags: &["FOSS", "Linux", "Hardware Security", "Community"],
-        content_html: r#"
-<p>I’ve been using Linux and Open Source Software for years now and I love ‘Distro Hopping’. Since I’m a student I can’t always afford proprietary software from the pocket money I get. I always try to find the free alternative to paid software. That’s why loved the concept of FOSS from the start.</p>
-
-<p>I am also in a college community called OSIRIS at PES University which has really cool people who also love Open Source. And they had planned to attend this event together and were discussing it on the official WhatsApp group. That’s how I got to know about the event and purchased a ticket.</p>
-
-<p>Since it was my first Tech/FOSS event I barely knew anything. My plan was simple — attend the talks in the domains that I’m interested in and talk to as many people as possible. <em>(Spoiler: Everything went as planned)</em></p>
-
-<figure class="blog-figure">
-    <img src="/images/blogs/indiafoss-26/inauguration.webp" alt="India FOSS ’26 Inauguration" loading="lazy" decoding="async" />
-    <figcaption>India FOSS ’26 Inauguration</figcaption>
-</figure>
-
-<p>The event was 2 days long (Sept 26th and 27th) from 9am to 5pm. It featured talks from prominent people and there were many hardware and software stalls in the venue.</p>
-
-<div class="blog-gallery-grid">
-    <figure class="blog-figure">
-        <img src="/images/blogs/indiafoss-26/scanner.webp" alt="Document scanner" loading="lazy" decoding="async" />
-        <figcaption>Document scanner</figcaption>
-    </figure>
-    <figure class="blog-figure">
-        <img src="/images/blogs/indiafoss-26/streamdeck.webp" alt="A custom built stream deck" loading="lazy" decoding="async" />
-        <figcaption>A custom built stream deck</figcaption>
-    </figure>
-    <figure class="blog-figure">
-        <img src="/images/blogs/indiafoss-26/flipper.webp" alt="Flipper Zero" loading="lazy" decoding="async" />
-        <figcaption>Flipper Zero</figcaption>
-    </figure>
-</div>
-
-<h3>Extracting AES Keys from Embedded Devices</h3>
-<p>One of the talks that caught my attention was <strong>‘Extracting AES Keys from Embedded Devices Using Open Source Hardware’</strong>. I got to learn how a processor’s power consumption changes depending on the operations it performs and how we can capture that information using a device called <strong>ChipWhisperer</strong> and extract the exact <strong>256-bit AES Key</strong> which can be used to decrypt the encrypted data. The demonstration was really fun.</p>
-
-<h3>Meeting Industry Leaders &amp; Open Source Devs</h3>
-<p>I also got to meet <strong>Kailash Nadh, the CTO of Zerodha</strong>, and had a chance to talk to him in person which was really cool. I talked to people who never went to college and bagged good positions in their career, the developer of <strong>EndeavourOS</strong>, and people who worked at quant companies, Cloudflare, KDE, and many more.</p>
-
-<figure class="blog-figure">
-    <img src="/images/blogs/indiafoss-26/team_kailash.webp" alt="Picture of our team with Kailash Nadh" loading="lazy" decoding="async" />
-    <figcaption>Picture of our team with Kailash Nadh (CTO, Zerodha)</figcaption>
-</figure>
-
-<h3>Key Takeaways</h3>
-<p>Overall, the event was very interesting and informative. I learnt about a lot of stuff, connected with many, and some of them also guided me on how to get better at what I’m doing. The people there were very approachable. It was the BEST.</p>
-"#,
-    }]
-}
-
-pub fn find_blog_post(id: &str) -> Option<BlogPost> {
-    blog_posts().into_iter().find(|b| b.id == id)
-}
-
-// ─────────────────────────────
-// PROJECT DATA
-// ─────────────────────────────
-
-#[derive(Clone)]
-pub struct Project {
-    pub id: &'static str,
-    pub index: &'static str,
-    pub title: &'static str,
-    pub short_desc: &'static str,
-    pub summary: &'static str,
-    pub description: &'static str,
-    pub live_url: Option<&'static str>,
-    pub code_url: Option<&'static str>,
-    pub cover_image: &'static str,
-    pub tags: &'static [&'static str],
-    pub images: &'static [&'static str],
-}
-
-fn projects() -> Vec<Project> {
-    vec![
-        Project {
-            id: "gimmewifi",
-            index: "01",
-            title: "gimmewifi",
-            short_desc: "Automatic campus Wi-Fi captive portal sign-in for Android, Windows, and Linux.",
-            summary: "A minimal Android, Windows, and Linux utility that automatically signs into PES University's Wi-Fi captive portal (rr.pes.edu:8090) with multi-account failover and local AES-256-GCM encryption.",
-            description: r#"
-<p><strong>gimmewifi</strong> is a universal Android, Windows, and Linux app built to eliminate the friction of repeatedly signing into PES University's Wi-Fi captive portal (<code>rr.pes.edu:8090</code>) across campus and hostel networks.</p>
-
-<h3>How It Works</h3>
-<p>It detects when a connected Wi-Fi network requires captive portal authentication and submits credentials automatically—without requiring Android Location permissions. A single circular <strong>CONNECT / DISCONNECT</strong> button lets you toggle or inspect connection state at a glance.</p>
-
-<h3>Features</h3>
-<ul>
-    <li><strong>Multi-account failover:</strong> Store multiple accounts in the Accounts tab; if one account fails or hits a login limit, it automatically rotates to the next enabled account.</li>
-    <li><strong>Local AES-256-GCM encryption:</strong> Credentials are encrypted on-device (Android Keystore on mobile; local <code>0600</code> key on desktop) and never leave your machine except to authenticate with the portal.</li>
-    <li><strong>Cross-platform &amp; autostart:</strong> Kotlin app for Android 10+ alongside a .NET 10 / Avalonia desktop client and static Linux binaries (<code>CGO_ENABLED=0</code>) with XDG autostart and an activity log of the last 100 events.</li>
-    <li><strong>Optional biometric lock:</strong> Protect saved credentials on Android with fingerprint, face, or device PIN.</li>
-</ul>
-            "#,
-            live_url: Some("https://github.com/sagarhutagi/gimmewifi/releases"),
-            code_url: Some("https://github.com/sagarhutagi/gimmewifi"),
-            cover_image: "/images/GimmeWiFi/home.jpeg",
-            tags: &["Kotlin", "Android", ".NET / Avalonia", "AES-256-GCM", "Linux"],
-            images: &[
-                "/images/GimmeWiFi/home.jpeg",
-                "/images/GimmeWiFi/accounts.jpeg",
-                "/images/GimmeWiFi/settings.jpeg",
-            ],
-        },
-        Project {
-            id: "encrypted-chat",
-            index: "02",
-            title: "PGP Encrypted Chat App",
-            short_desc: "Client-side OpenPGP messaging hosted as a vanity v3 Tor hidden service.",
-            summary: "End-to-end encrypted messaging operating over a custom vanity v3 .onion domain with browser-side OpenPGP.js encryption so the backend only ever stores ciphertext.",
-            description: r#"
-<p>A messaging application built to explore client-side cryptography and onion routing. The application runs as a Tor hidden service so both user traffic and server location remain anonymous.</p>
-
-<h3>Tor Hidden Service</h3>
-<p>Hosted locally through Tor. Used <code>mkp224o</code> on a 4-core CPU to brute-force a custom vanity v3 .onion address starting with <code>sagarh</code>, which took about 5 minutes.</p>
-
-<h3>Client-Side PGP</h3>
-<p>Explored after watching an IAmLucid video on PGP. Messages are encrypted on the client using OpenPGP.js before transmission. The backend only ever receives and stores ciphertext.</p>
-
-<h3>Features</h3>
-<ul>
-    <li>Accessible over the Tor network using the custom .onion domain.</li>
-    <li>Key generation happens directly in the browser; private keys stay in local storage and are never sent to the server.</li>
-    <li>Supabase backend handles message routing and public key lookups with Row Level Security.</li>
-    <li>Zero message metadata or plaintext retention on the server.</li>
-</ul>
-            "#,
-            live_url: None,
-            code_url: Some("https://github.com/sagarhutagi/tor-chat-web"),
-            cover_image: "/images/PGP%20Encrypted%20Chat%20App/1777299785934.webp",
-            tags: &["Tor", "OpenPGP.js", "Supabase", "JavaScript"],
-            images: &[
-                "/images/PGP%20Encrypted%20Chat%20App/1777299785934.webp",
-                "/images/PGP%20Encrypted%20Chat%20App/1777299785426.webp",
-                "/images/PGP%20Encrypted%20Chat%20App/1777299784909.webp",
-                "/images/PGP%20Encrypted%20Chat%20App/1777299784982.webp",
-                "/images/PGP%20Encrypted%20Chat%20App/1777299785849.webp",
-                "/images/PGP%20Encrypted%20Chat%20App/1777299787105.webp",
-            ],
-        },
-        Project {
-            id: "smart-ship",
-            index: "03",
-            title: "Smart Ship",
-            short_desc: "Solar-charged electric boat prototype with ultrasonic cutoff and a bilge pump.",
-            summary: "Electric watercraft prototype built with solar battery charging, ultrasonic obstacle detection that cuts propulsion, and moisture-triggered hull pumping.",
-            description: r#"
-<p>A prototype vessel designed to improve safety and eliminate fossil fuel use in small watercraft through automated sensor systems and electric propulsion.</p>
-
-<h3>Power System</h3>
-<p>Runs fully on electric motors powered by onboard batteries, charged by a high-efficiency solar panel capable of replenishing the battery bank within an hour.</p>
-
-<h3>Automated Sensors</h3>
-<ul>
-    <li>Ultrasonic obstacle detection: Continuously scans ahead and cuts motor power immediately when an object is detected to prevent collisions.</li>
-    <li>Moisture-activated bilge pump: Senses water leakage inside the hull and automatically activates a pump motor to remove water.</li>
-    <li>Day/night lighting: LDR sensor detects ambient light levels to turn navigation lights on at dusk and off at dawn.</li>
-    <li>Functional rudder steering system coupled to helm control.</li>
-</ul>
-            "#,
-            live_url: Some("https://drive.google.com/file/d/1BZz6glL9o3w-IC6s5pwm-dUTCaBAwCi-/view"),
-            code_url: None,
-            cover_image: "/images/Smart%20Ship/1771736775304-9oyg31.webp",
-            tags: &["IoT", "Embedded", "Sensors", "Solar"],
-            images: &[
-                "/images/Smart%20Ship/1771736775304-9oyg31.webp",
-                "/images/Smart%20Ship/1771736790169-42hiwb.webp",
-                "/images/Smart%20Ship/1771736804546-qwd0v1.webp",
-                "/images/Smart%20Ship/1771736835523-ndovxf.webp",
-                "/images/Smart%20Ship/1771736858742-dmwcut.webp",
-            ],
-        },
-        Project {
-            id: "9-lives",
-            index: "04",
-            title: "9 Lives",
-            short_desc: "48h game jam puzzle-platformer where each death unlocks a new ability (1st in Art).",
-            summary: "Built in 48 hours for the Delta Time game jam at PESU EC Campus: sacrificing lives grants gravity or vision modifiers needed to solve levels. Placed 1st in Art and 3rd overall.",
-            description: r#"
-<p>A 2D puzzle platformer built in 48 hours for the Delta Time game jam at PES University EC Campus, centered around the theme "Death is not the end."</p>
-
-<h3>Mechanics</h3>
-<p>You play as a cat navigating hazards. Instead of ending the run, each death grants a specific modifier or ability (such as altered gravity or vision changes) necessary to bypass environmental obstacles.</p>
-
-<h3>Outcome</h3>
-<p>Programmed gameplay mechanics, level layouts, and physics under the 48-hour deadline. The project placed 1st in Art and 3rd place overall in the competition.</p>
-            "#,
-            live_url: None,
-            code_url: None,
-            cover_image: "/images/9%20Lives/1776928935761.webp",
-            tags: &["Game Dev", "Level Design", "48h Jam", "1st in Art"],
-            images: &[
-                "/images/9%20Lives/1776928935761.webp",
-                "/images/9%20Lives/1776928935687.webp",
-                "/images/9%20Lives/1776928936063.webp",
-                "/images/9%20Lives/1776928936329.webp",
-                "/images/9%20Lives/1776928936677.webp",
-            ],
-        },
-        Project {
-            id: "ai-code-doctor",
-            index: "05",
-            title: "AI Code Doctor",
-            short_desc: "Offline code review and debugging tool powered by local Ollama models.",
-            summary: "Local-first code analysis utility pairing a FastAPI backend with Ollama so source code can be reviewed and debugged completely offline.",
-            description: r#"
-<p>A developer utility for analyzing, reviewing, and debugging code snippets locally without sending source code to third-party cloud providers.</p>
-
-<h3>Local Inference</h3>
-<p>Uses Ollama to run open-weights LLMs entirely on the local machine, keeping sensitive code private and functional without an internet connection.</p>
-
-<h3>Tech Stack</h3>
-<ul>
-    <li>FastAPI backend handling model communication, prompt formatting, and diagnostic responses.</li>
-    <li>Web frontend for submitting code snippets and reviewing suggestions.</li>
-    <li>Configurable model selection based on local hardware capabilities.</li>
-</ul>
-            "#,
-            live_url: None,
-            code_url: Some("https://github.com/sagarhutagi/ai-code-doctor"),
-            cover_image: "/images/AI%20Code%20Doctor/1773744847680-im0a0v.webp",
-            tags: &["Python", "Ollama", "FastAPI", "Local AI"],
-            images: &[
-                "/images/AI%20Code%20Doctor/1773744847680-im0a0v.webp",
-                "/images/AI%20Code%20Doctor/1773744850597-0slx8t.webp",
-                "/images/AI%20Code%20Doctor/1773744845082-n0wcoq.webp",
-                "/images/AI%20Code%20Doctor/1773744842814-doykvj.webp",
-                "/images/AI%20Code%20Doctor/1773744840366-kmcus1.webp",
-            ],
-        },
-        Project {
-            id: "black-hole",
-            index: "06",
-            title: "Black Hole",
-            short_desc: "Anonymous real-time campus discussion board with midnight purges.",
-            summary: "Anonymous campus social feed with randomized per-session handles, hashtag channels, and automated midnight IST thread wipes.",
-            description: r#"
-<p>An anonymous discussion platform designed for college campuses. Students can share thoughts, confessions, and discussions without creating accounts tied to their real identities.</p>
-
-<h3>Anonymity</h3>
-<p>Users receive randomized handles on each session so discussions focus entirely on content rather than profiles.</p>
-
-<h3>Architecture</h3>
-<ul>
-    <li>Real-time message feed, presence tracking, and reactions powered by Supabase Realtime and PostgreSQL.</li>
-    <li>Topic-based channels organized around hashtag groups.</li>
-    <li>Automated midnight wipe (IST) that purges inactive threads and posts to keep discussions ephemeral.</li>
-    <li>Responsive frontend built with React, TypeScript, and Tailwind CSS.</li>
-</ul>
-            "#,
-            live_url: None,
-            code_url: Some("https://github.com/sagarhutagi/blackhole"),
-            cover_image: "/images/Black%20Hole/1771654373806-n1cotm.webp",
-            tags: &["React", "TypeScript", "Supabase", "Tailwind CSS"],
-            images: &[
-                "/images/Black%20Hole/1771654373806-n1cotm.webp",
-                "/images/Black%20Hole/1771654385387-yarprl.webp",
-                "/images/Black%20Hole/1771654391907-u6cu9h.webp",
-                "/images/Black%20Hole/1771654399070-ioz2fj.webp",
-                "/images/Black%20Hole/1771654409129-zwpnbv.webp",
-                "/images/Black%20Hole/1771654436350-0wejnw.webp",
-                "/images/Black%20Hole/1771654474900-papx30.webp",
-            ],
-        },
-        Project {
-            id: "pesu-helper",
-            index: "07",
-            title: "PESU Helper",
-            short_desc: "Browser extension fixing nested portal PDF frames and tracking study time.",
-            summary: "Browser extension for PESU Academy that injects direct PDF tab/download buttons, names files by unit title, and tracks daily reading time.",
-            description: r#"
-<p>A browser extension created to streamline downloading and viewing course materials on the PESU Academy student portal.</p>
-
-<h3>Problem</h3>
-<p>The default portal opens PDFs inside nested frames and names downloaded files with generic IDs, requiring students to manually rename and sort every file.</p>
-
-<h3>Features</h3>
-<ul>
-    <li>Injected PDF controls: Adds direct open-in-tab and download buttons inside the portal PDF viewer.</li>
-    <li>Automatic file naming: Names downloaded PDFs based on course topic and unit titles.</li>
-    <li>Study dashboard: Tracks active reading time on lecture materials and resets daily.</li>
-    <li>Course sync: Automatically pulls enrolled subjects from the portal to filter progress across ISA and ESA exam syllabi.</li>
-</ul>
-<p>Built with vanilla JavaScript, browser extension APIs, and direct DOM injection.</p>
-            "#,
-            live_url: None,
-            code_url: Some("https://github.com/sagarhutagi/pesu-helper-extension"),
-            cover_image: "/images/PESU%20Helper/1771655203019-6ua7yw.webp",
-            tags: &["JavaScript", "WebExtensions", "DOM Injection"],
-            images: &[
-                "/images/PESU%20Helper/1771655203019-6ua7yw.webp",
-                "/images/PESU%20Helper/1771655197396-wvw2zz.webp",
-                "/images/PESU%20Helper/1771655199298-as38p7.webp",
-                "/images/PESU%20Helper/1771655201098-n5mej3.webp",
-                "/images/PESU%20Helper/1771655248448-flx81o.webp",
-            ],
-        },
-        Project {
-            id: "notes-app",
-            index: "08",
-            title: "Notes App",
-            short_desc: "Subject-indexed study archive for Obsidian-authored PDF notes.",
-            summary: "Study platform for publishing Obsidian-authored notes as subject-categorized PDFs with in-browser reading and comment threads.",
-            description: r#"
-<p>A web platform built to organize and publish study notes. Notes were authored locally in Obsidian, exported and uploaded as PDFs, organized by subjects, and included interactive discussion threads.</p>
-
-<h3>Obsidian Workflow</h3>
-<p>Notes were written and maintained in Obsidian with Markdown and formatting, then uploaded to the platform as readable PDFs for students to access across devices.</p>
-
-<h3>Features</h3>
-<ul>
-    <li>Subject Categorization: Notes organized cleanly by academic subjects for streamlined access.</li>
-    <li>Embedded PDF Viewing: View notes directly in-browser without having to download files first.</li>
-    <li>Comment Sections: Integrated discussion area beneath each note for asking questions, sharing feedback, and collaborating with peers.</li>
-</ul>
-            "#,
-            live_url: None,
-            code_url: None,
-            cover_image: "/images/Notes%20App/1771657347988-vspt6p.webp",
-            tags: &["Obsidian", "PDF", "Web App"],
-            images: &[
-                "/images/Notes%20App/1771657347988-vspt6p.webp",
-                "/images/Notes%20App/1771657361227-ji23fq.webp",
-                "/images/Notes%20App/1771657364352-zslxpp.webp",
-                "/images/Notes%20App/1771657366485-zazp5m.webp",
-            ],
-        },
-    ]
-}
-
-fn find_project(id: &str) -> Option<Project> {
-    projects().into_iter().find(|p| p.id == id)
-}
-
-fn get_adjacent_projects(id: &str) -> (Option<Project>, Option<Project>) {
-    let list = projects();
-    if let Some(pos) = list.iter().position(|p| p.id == id) {
-        let prev = if pos > 0 {
-            Some(list[pos - 1].clone())
-        } else {
-            None
-        };
-        let next = if pos + 1 < list.len() {
-            Some(list[pos + 1].clone())
-        } else {
-            None
-        };
-        (prev, next)
-    } else {
-        (None, None)
-    }
-}
+#[derive(Clone, Copy)]
+struct ThemeState(RwSignal<bool>);
 
 // ─────────────────────────────
 // LOGO & HEADER
@@ -426,7 +47,7 @@ fn SiteHeader() -> impl IntoView {
             <div class="logo">
                 <A href="/" attr:class="logo-link" attr:aria-label="Sagar Hutagi's personal homepage">
                     <LogoMark/>
-                    <span class="logo-name">"Sagar Hutagi"</span>
+                    <span class="logo-name">{NAME}</span>
                 </A>
             </div>
             <nav class="nav" aria-label="Primary navigation">
@@ -507,6 +128,12 @@ fn SiteFooter() -> impl IntoView {
             <a href=LINKEDIN_URL target="_blank" rel="noopener noreferrer">"LinkedIn"</a>
             " · "
             <a href=format!("mailto:{}", EMAIL)>{EMAIL}</a>
+            " · "
+            <A href="/ai">"For AI / Crawlers"</A>
+            " · "
+            <a href="/llms.txt">"llms.txt"</a>
+            " · "
+            <a href="/llms-full.txt">"llms-full.txt"</a>
         </footer>
     }
 }
@@ -522,8 +149,18 @@ pub fn App() -> impl IntoView {
     let is_dark = RwSignal::new(false);
     provide_context(ThemeState(is_dark));
 
+    Effect::new(move |_| {
+        let dark = is_dark.get();
+        if let Some(root) = web_sys::window()
+            .and_then(|w| w.document())
+            .and_then(|d| d.document_element())
+        {
+            let _ = root.set_attribute("data-theme", if dark { "dark" } else { "light" });
+        }
+    });
+
     view! {
-        <Title text="Sagar Hutagi — Student / Developer / Perpetual Tinkerer"/>
+        <Title text=format!("{} — {}", NAME, IDENTITY)/>
         <div class=move || if is_dark.get() { "page-bg theme-dark" } else { "page-bg" }>
             <Router>
                 <section class="container wrap">
@@ -535,6 +172,8 @@ pub fn App() -> impl IntoView {
                             <Route path=StaticSegment("work") view=ProjectsPage/>
                             <Route path=StaticSegment("writing") view=WritingPage/>
                             <Route path=StaticSegment("blog") view=WritingPage/>
+                            <Route path=StaticSegment("ai") view=AiPage/>
+                            <Route path=StaticSegment("llms") view=AiPage/>
                             <Route
                                 path=(StaticSegment("project"), ParamSegment("id"))
                                 view=ProjectPage
@@ -553,7 +192,7 @@ pub fn App() -> impl IntoView {
 }
 
 // ─────────────────────────────
-// HOME
+// HOME (/)
 // ─────────────────────────────
 
 #[derive(Clone)]
@@ -602,23 +241,41 @@ fn Home() -> impl IntoView {
 
     let all_projects = projects();
     let all_posts = blog_posts();
+    let exploring_list = currently_exploring();
+    let experience_list = experiences();
+    let achievement_list = achievements();
+
+    let canonical = format!("{}/", SITE_URL);
+    let home_title = format!("{} — {}", NAME, IDENTITY);
+    let home_desc = "Computer Science and AI/ML student at PES University, Bengaluru — systems, AI, privacy tools, open source, and hardware experiments.";
 
     view! {
+        <Title text=home_title.clone()/>
+        <Meta name="description" content=home_desc/>
+        <Meta property="og:type" content="website"/>
+        <Meta property="og:title" content=home_title.clone()/>
+        <Meta property="og:description" content=home_desc/>
+        <Meta property="og:url" content=canonical.clone()/>
+        <Meta name="twitter:title" content=home_title/>
+        <Meta name="twitter:description" content=home_desc/>
+        <Link rel="canonical" href=canonical/>
+
         <section class="home">
-            <h2 class="slogan">"Student / Developer / Perpetual Tinkerer"</h2>
+            <h1 class="sr-only">{format!("{} — {}", NAME, ROLE)}</h1>
+            <h2 class="slogan">{IDENTITY}</h2>
 
             <div class="photo">
-                <img src="/images/sagar.jpeg" alt="Photo of Sagar Hutagi"/>
+                <img src="/images/sagar.jpeg" alt="Portrait of Sagar Hutagi"/>
             </div>
 
             <div class="bio half">
                 <p>
                     "I'm a Computer Science and AI/ML student at "
-                    <a href=PESU_URL target="_blank" rel="noopener noreferrer">"PES University"</a>
+                    <a href=UNIVERSITY_URL target="_blank" rel="noopener noreferrer">{UNIVERSITY_NAME}</a>
                     ", Bengaluru. I spend a lot of my time exploring technology, building things, and occasionally going down rabbit holes I didn't plan to."
                 </p>
                 <p>
-                    "I've been using Linux and open-source software for years. I enjoy experimenting with different distributions, understanding what's happening under the hood, and figuring out how things work rather than just using them."
+                    "I've been using Linux and open-source software for years. I enjoy exploring different Linux distributions, understanding what's happening under the hood, and figuring out how things work rather than just using them."
                 </p>
                 <p>
                     "My interests span software development, artificial intelligence, machine learning, and hardware. I've worked on everything from "
@@ -626,7 +283,7 @@ fn Home() -> impl IntoView {
                     " and "
                     <A href="/projects">"developer utilities"</A>
                     " to "
-                    <A href="/project/smart-ship">"small hardware experiments"</A>
+                    <A href="/project/smart-ship">"experimenting with hardware"</A>
                     ". Lately, I've been particularly interested in AI, systems programming, and contributing to open-source projects."
                 </p>
                 <p>
@@ -635,10 +292,11 @@ fn Home() -> impl IntoView {
                 <p>
                     "I occasionally write about "
                     <A href="/writing">"open source, technology, events"</A>
-                    ", and things I find interesting along the way."
+                    ", and things I find interesting along the way. Outside of tech, I'm usually learning Spanish, playing badminton, and talking to interesting people."
                 </p>
                 <p>
-                    "My code lives on "
+                    <em>{format!("Last updated on {}.", LAST_UPDATED)}</em>
+                    " My code lives on "
                     <a href=GITHUB_URL target="_blank" rel="noopener noreferrer">"GitHub"</a>
                     ". You can reach me at "
                     <a href=format!("mailto:{}", EMAIL)>{EMAIL}</a>
@@ -700,6 +358,77 @@ fn Home() -> impl IntoView {
             </ul>
         </section>
 
+        <section class="recent-posts" aria-labelledby="exploring-heading">
+            <h2 id="exploring-heading">"Currently exploring"</h2>
+            <p class="section-note">"Areas I am actively studying and experimenting with, separate from finished builds."</p>
+            <ul>
+                {exploring_list
+                    .into_iter()
+                    .map(|item| {
+                        view! {
+                            <li>
+                                <span class="date meta-col">{item.area}</span>
+                                <span class="proj-entry">
+                                    <span class="proj-short">{item.focus}</span>
+                                </span>
+                            </li>
+                        }
+                    })
+                    .collect_view()}
+            </ul>
+        </section>
+
+        <section class="recent-posts" aria-labelledby="experience-heading">
+            <h2 id="experience-heading">"Communities & roles"</h2>
+            <ul>
+                {experience_list
+                    .into_iter()
+                    .map(|e| {
+                        view! {
+                            <li>
+                                <span class="date meta-col">{e.period}</span>
+                                <span class="proj-entry">
+                                    {match e.link {
+                                        Some(url) => view! {
+                                            <strong>
+                                                <a href=url target="_blank" rel="noopener noreferrer">{e.organization}</a>
+                                            </strong>
+                                        }.into_any(),
+                                        None => view! {
+                                            <strong>{e.organization}</strong>
+                                        }.into_any(),
+                                    }}
+                                    <span class="proj-sep">" — "</span>
+                                    <span class="proj-short">{e.summary}</span>
+                                </span>
+                            </li>
+                        }
+                    })
+                    .collect_view()}
+            </ul>
+        </section>
+
+        <section class="recent-posts" aria-labelledby="achievements-heading">
+            <h2 id="achievements-heading">"Achievements & events"</h2>
+            <ul>
+                {achievement_list
+                    .into_iter()
+                    .map(|a| {
+                        view! {
+                            <li>
+                                <span class="date meta-col">{a.category}</span>
+                                <span class="proj-entry">
+                                    <strong>{a.title}</strong>
+                                    <span class="proj-sep">" — "</span>
+                                    <span class="proj-short">{a.detail}</span>
+                                </span>
+                            </li>
+                        }
+                    })
+                    .collect_view()}
+            </ul>
+        </section>
+
         <section class="recent-posts">
             <h2>"Blog posts"</h2>
             <ul>
@@ -728,15 +457,30 @@ fn Home() -> impl IntoView {
 fn ProjectsPage() -> impl IntoView {
     Effect::new(move |_| scroll_to_top());
 
+    let canonical = format!("{}/projects", SITE_URL);
+    let title = "Projects — Sagar Hutagi";
+    let desc = "Ranked personal projects by Sagar Hutagi across Tor/PGP security, cross-platform utilities, local AI tooling, embedded hardware, and web apps.";
+    let json_ld = collection_json_ld("CollectionPage", title, "/projects", desc);
+
     view! {
-        <Title text="Projects — Sagar Hutagi"/>
+        <Title text=title/>
+        <Meta name="description" content=desc/>
+        <Meta property="og:type" content="website"/>
+        <Meta property="og:title" content=title/>
+        <Meta property="og:description" content=desc/>
+        <Meta property="og:url" content=canonical.clone()/>
+        <Meta name="twitter:title" content=title/>
+        <Meta name="twitter:description" content=desc/>
+        <Link rel="canonical" href=canonical/>
+        <Script id="page-jsonld" type_="application/ld+json">{json_ld}</Script>
+
         <article class="post">
             <div class="mast">
                 <h1 class="title">"Personal projects"</h1>
             </div>
 
             <p>
-                "This page lists software tools, browser extensions, campus utilities, and hardware experiments I have built. Source code for public builds is on "
+                "Software tools, browser extensions, campus utilities, and hardware experiments, ranked from strongest technical execution onward. Source code for public builds is on "
                 <a href=GITHUB_URL target="_blank" rel="noopener noreferrer">"GitHub"</a>
                 "."
             </p>
@@ -758,6 +502,8 @@ fn ProjectsPage() -> impl IntoView {
                                     </h3>
                                     <p>{p.summary}</p>
                                     <div class="proj-meta-line">
+                                        <span class="status">{p.status}</span>
+                                        <span>" · "</span>
                                         <span class="tags">{tags_joined}</span>
                                         {p.code_url.map(|url| view! {
                                             <span>" · "</span>
@@ -773,7 +519,7 @@ fn ProjectsPage() -> impl IntoView {
                                 </div>
                                 <div class="thumb">
                                     <A href=href>
-                                        <img src=p.cover_image alt=p.title loading="lazy" decoding="async"/>
+                                        <img src=p.cover_image alt=format!("{} preview", p.title) loading="lazy" decoding="async"/>
                                     </A>
                                 </div>
                             </li>
@@ -793,8 +539,23 @@ fn ProjectsPage() -> impl IntoView {
 fn WritingPage() -> impl IntoView {
     Effect::new(move |_| scroll_to_top());
 
+    let canonical = format!("{}/writing", SITE_URL);
+    let title = "Writing — Sagar Hutagi";
+    let desc = "Articles and event notes by Sagar Hutagi on open source, Linux, hardware security, and software.";
+    let json_ld = collection_json_ld("CollectionPage", title, "/writing", desc);
+
     view! {
-        <Title text="Writing — Sagar Hutagi"/>
+        <Title text=title/>
+        <Meta name="description" content=desc/>
+        <Meta property="og:type" content="website"/>
+        <Meta property="og:title" content=title/>
+        <Meta property="og:description" content=desc/>
+        <Meta property="og:url" content=canonical.clone()/>
+        <Meta name="twitter:title" content=title/>
+        <Meta name="twitter:description" content=desc/>
+        <Link rel="canonical" href=canonical/>
+        <Script id="page-jsonld" type_="application/ld+json">{json_ld}</Script>
+
         <article class="post">
             <div class="mast">
                 <h1 class="title">"Writing"</h1>
@@ -825,7 +586,7 @@ fn WritingPage() -> impl IntoView {
                                 </div>
                                 <div class="thumb">
                                     <A href=href>
-                                        <img src=b.cover_image alt=b.title loading="lazy" decoding="async"/>
+                                        <img src=b.cover_image alt=format!("{} cover photo", b.title) loading="lazy" decoding="async"/>
                                     </A>
                                 </div>
                             </li>
@@ -874,18 +635,20 @@ fn ProjectPage() -> impl IntoView {
                 let id = params.read().get("id").unwrap_or_default();
                 match find_project(&id) {
                     Some(p) => {
-                        let page_title = format!("{} — Sagar Hutagi", p.title);
-                        let canonical_url = format!("https://sagarhutagi.tech/project/{}", p.id);
+                        let page_title = format!("{} — {}", p.title, NAME);
+                        let canonical_url = format!("{}/project/{}", SITE_URL, p.id);
                         let og_image = p.images.first().copied().unwrap_or("/favicon.svg");
-                        let full_image_url = format!("https://sagarhutagi.tech{}", og_image);
+                        let full_image_url = format!("{}{}", SITE_URL, og_image);
                         let (prev_proj, next_proj) = get_adjacent_projects(p.id);
                         let image_count = p.images.len();
                         let tags_joined = p.tags.join(" · ");
+                        let json_ld = project_json_ld(&p);
 
                         view! {
                             <article class="post post-centered">
                                 <Title text=page_title.clone()/>
                                 <Meta name="description" content=p.summary/>
+                                <Meta property="og:type" content="website"/>
                                 <Meta property="og:title" content=page_title.clone()/>
                                 <Meta property="og:description" content=p.summary/>
                                 <Meta property="og:url" content=canonical_url.clone()/>
@@ -894,10 +657,12 @@ fn ProjectPage() -> impl IntoView {
                                 <Meta name="twitter:description" content=p.summary/>
                                 <Meta name="twitter:image" content=full_image_url/>
                                 <Link rel="canonical" href=canonical_url/>
+                                <Script id="page-jsonld" type_="application/ld+json">{json_ld}</Script>
 
                                 <div class="mast">
-                                    <div class="post-meta">{format!("{} — {}", p.index, tags_joined)}</div>
+                                    <div class="post-meta">{format!("{} · {} · {}", p.index, p.status, tags_joined)}</div>
                                     <h1 class="title">{p.title}</h1>
+                                    <p class="detail-lead">{p.summary}</p>
                                     {(p.live_url.is_some() || p.code_url.is_some())
                                         .then(|| view! {
                                             <div class="post-links">
@@ -906,20 +671,44 @@ fn ProjectPage() -> impl IntoView {
                                                 })}
                                                 {p.live_url.map(|url| view! {
                                                     <a href=url target="_blank" rel="noopener noreferrer">
-                                                        {if url.contains("releases") {
-                                                            "Download Releases ↗"
-                                                        } else if url.contains("drive.google.com") {
-                                                            "Watch Demo ↗"
-                                                        } else {
-                                                            "View Project ↗"
-                                                        }}
+                                                        {p.live_label.unwrap_or("View Project ↗")}
                                                     </a>
                                                 })}
                                             </div>
                                         })}
                                 </div>
 
-                                <div class="post-body" inner_html={p.description}></div>
+                                <div class="post-body">
+                                    <h3>"Problem"</h3>
+                                    <p>{p.problem}</p>
+
+                                    <h3>"Architecture & Implementation"</h3>
+                                    <p>{p.architecture}</p>
+
+                                    <h3>"Engineering Decisions"</h3>
+                                    <ul>
+                                        {p.engineering_decisions
+                                            .iter()
+                                            .map(|d| view! { <li>{*d}</li> })
+                                            .collect_view()}
+                                    </ul>
+
+                                    <h3>"Technical Challenges"</h3>
+                                    <ul>
+                                        {p.technical_challenges
+                                            .iter()
+                                            .map(|c| view! { <li>{*c}</li> })
+                                            .collect_view()}
+                                    </ul>
+
+                                    <h3>"Concepts Demonstrated"</h3>
+                                    <ul>
+                                        {p.concepts
+                                            .iter()
+                                            .map(|c| view! { <li>{*c}</li> })
+                                            .collect_view()}
+                                    </ul>
+                                </div>
 
                                 {(!p.images.is_empty())
                                     .then(|| view! {
@@ -934,7 +723,7 @@ fn ProjectPage() -> impl IntoView {
                                                     .enumerate()
                                                     .map(|(idx, src)| {
                                                         let src_owned = src.to_string();
-                                                        let alt_text = format!("{} screenshot {}", p.title, idx + 1);
+                                                        let alt_text = format!("{} screenshot {} of {}", p.title, idx + 1, image_count);
                                                         view! {
                                                             <button
                                                                 type="button"
@@ -1064,22 +853,25 @@ fn BlogPage() -> impl IntoView {
                 let id = params.read().get("id").unwrap_or_default();
                 match find_blog_post(&id) {
                     Some(b) => {
-                        let page_title = format!("{} — Sagar Hutagi", b.title);
-                        let canonical_url = format!("https://sagarhutagi.tech/blog/{}", b.id);
-                        let og_image = format!("https://sagarhutagi.tech{}", b.cover_image);
+                        let page_title = format!("{} — {}", b.title, NAME);
+                        let canonical_url = format!("{}/blog/{}", SITE_URL, b.id);
+                        let og_image = format!("{}{}", SITE_URL, b.cover_image);
+                        let json_ld = blog_json_ld(&b);
                         view! {
                             <article class="post post-centered">
                                 <Title text=page_title.clone()/>
                                 <Meta name="description" content=b.summary/>
+                                <Meta property="og:type" content="article"/>
                                 <Meta property="og:title" content=page_title.clone()/>
                                 <Meta property="og:description" content=b.summary/>
                                 <Meta property="og:url" content=canonical_url.clone()/>
                                 <Meta property="og:image" content=og_image.clone()/>
-                                <Meta property="og:type" content="article"/>
+                                <Meta property="article:published_time" content=b.iso_date/>
                                 <Meta name="twitter:title" content=page_title/>
                                 <Meta name="twitter:description" content=b.summary/>
                                 <Meta name="twitter:image" content=og_image/>
                                 <Link rel="canonical" href=canonical_url/>
+                                <Script id="page-jsonld" type_="application/ld+json">{json_ld}</Script>
 
                                 <div class="mast">
                                     <div class="post-meta">
@@ -1097,7 +889,7 @@ fn BlogPage() -> impl IntoView {
 
                                 <hr/>
 
-                                <nav class="post-pagination">
+                                <nav class="post-pagination" aria-label="Writing navigation">
                                     <div class="pag-prev">
                                         <A href="/writing">"← All writing"</A>
                                     </div>
@@ -1118,10 +910,244 @@ fn BlogPage() -> impl IntoView {
     }
 }
 
+// ─────────────────────────────
+// AI & CRAWLER INDEX (/ai)
+// ─────────────────────────────
+
+#[component]
+fn AiPage() -> impl IntoView {
+    Effect::new(move |_| scroll_to_top());
+
+    let canonical = format!("{}/ai", SITE_URL);
+    let title = "Machine-Readable Portfolio Index (AI / Crawlers) — Sagar Hutagi";
+    let desc = "Structured, factual summary of Sagar Hutagi's profile, education, technical interests, currently exploring areas, ranked projects, achievements, writing, and crawler endpoints.";
+    let json_ld = collection_json_ld("ProfilePage", title, "/ai", desc);
+
+    let ranked_projects = projects();
+    let exploring_list = currently_exploring();
+    let experience_list = experiences();
+    let achievement_list = achievements();
+    let posts = blog_posts();
+
+    view! {
+        <Title text=title/>
+        <Meta name="description" content=desc/>
+        <Meta property="og:type" content="website"/>
+        <Meta property="og:title" content=title/>
+        <Meta property="og:description" content=desc/>
+        <Meta property="og:url" content=canonical.clone()/>
+        <Meta name="twitter:title" content=title/>
+        <Meta name="twitter:description" content=desc/>
+        <Link rel="canonical" href=canonical/>
+        <Script id="page-jsonld" type_="application/ld+json">{json_ld}</Script>
+
+        <article class="post post-centered ai-page">
+            <div class="mast">
+                <div class="post-meta">{format!("Structured reference · Last updated {}", LAST_UPDATED)}</div>
+                <h1 class="title">"Machine-Readable Index (AI & Crawlers)"</h1>
+                <div class="post-links">
+                    <a href="/llms.txt">"llms.txt (Concise)"</a>
+                    <a href="/llms-full.txt">"llms-full.txt (Full)"</a>
+                    <a href="/sitemap.xml">"sitemap.xml"</a>
+                    <a href="/robots.txt">"robots.txt"</a>
+                </div>
+            </div>
+
+            <div class="post-body">
+                <p>
+                    "For HTTP crawlers and language models that do not execute WebAssembly, plain-text versions are served directly at "
+                    <a href="/llms.txt">"/llms.txt"</a>
+                    " (concise overview) and "
+                    <a href="/llms-full.txt">"/llms-full.txt"</a>
+                    " (self-contained full dossier)."
+                </p>
+
+                <h2>"1. Profile"</h2>
+                <ul>
+                    <li><strong>"Name: "</strong>{NAME}</li>
+                    <li><strong>"Identity: "</strong>{IDENTITY}</li>
+                    <li><strong>"Role: "</strong>{ROLE}</li>
+                    <li><strong>"Location: "</strong>{LOCATION}</li>
+                    <li><strong>"Engineering approach: "</strong>{APPROACH_SUMMARY}</li>
+                    <li><strong>"Canonical Website: "</strong><a href=SITE_URL>{SITE_URL}</a></li>
+                </ul>
+
+                <h2>"2. Education"</h2>
+                <ul>
+                    <li>
+                        <strong>"Institution: "</strong>
+                        <a href=UNIVERSITY_URL target="_blank" rel="noopener noreferrer">{UNIVERSITY_NAME}</a>
+                        ", Bengaluru"
+                    </li>
+                    <li><strong>"Program: "</strong>"Computer Science & AI/ML (Undergraduate Student)"</li>
+                </ul>
+
+                <h2>"3. Technical Interests"</h2>
+                <ul>
+                    {CORE_INTERESTS
+                        .iter()
+                        .map(|interest| view! { <li>{*interest}</li> })
+                        .collect_view()}
+                </ul>
+
+                <h2>"4. Currently Exploring (Active Learning Directions)"</h2>
+                <p>"Distinct from completed or shipped projects below; these reflect current study and experimentation."</p>
+                <ul>
+                    {exploring_list
+                        .into_iter()
+                        .map(|item| {
+                            view! {
+                                <li>
+                                    <strong>{item.area}</strong>
+                                    ": "
+                                    {item.focus}
+                                </li>
+                            }
+                        })
+                        .collect_view()}
+                </ul>
+
+                <h2>"5. Projects (Ranked)"</h2>
+                <ol class="ai-ranked-list">
+                    {ranked_projects
+                        .into_iter()
+                        .map(|p| {
+                            let canonical_proj = format!("{}/project/{}", SITE_URL, p.id);
+                            let tags_joined = p.tags.join(", ");
+                            view! {
+                                <li>
+                                    <p>
+                                        <strong>{p.title}</strong>
+                                        " — "
+                                        {p.summary}
+                                    </p>
+                                    <ul>
+                                        <li><strong>"Status: "</strong>{p.status}</li>
+                                        <li><strong>"Technologies: "</strong><code>{tags_joined}</code></li>
+                                        <li><strong>"Problem solved: "</strong>{p.problem}</li>
+                                        <li><strong>"Architecture: "</strong>{p.architecture}</li>
+                                        <li>
+                                            <strong>"Engineering decisions: "</strong>
+                                            {p.engineering_decisions.join(" ")}
+                                        </li>
+                                        <li>
+                                            <strong>"Technical challenges: "</strong>
+                                            {p.technical_challenges.join(" ")}
+                                        </li>
+                                        <li>
+                                            <strong>"Concepts demonstrated: "</strong>
+                                            {p.concepts.join("; ")}
+                                        </li>
+                                    </ul>
+                                    <p class="ai-sublinks">
+                                        "Page: "
+                                        <A href=format!("/project/{}", p.id)>{canonical_proj}</A>
+                                        {p.code_url.map(|url| view! {
+                                            " · Repository: "
+                                            <a href=url target="_blank" rel="noopener noreferrer">{url}</a>
+                                        })}
+                                        {p.live_url.map(|url| view! {
+                                            " · Reference: "
+                                            <a href=url target="_blank" rel="noopener noreferrer">{url}</a>
+                                        })}
+                                    </p>
+                                </li>
+                            }
+                        })
+                        .collect_view()}
+                </ol>
+
+                <h2>"6. Communities & Roles"</h2>
+                <ul>
+                    {experience_list
+                        .into_iter()
+                        .map(|e| {
+                            view! {
+                                <li>
+                                    <strong>{e.organization}</strong>
+                                    " (" {e.period} " · " {e.location} ")"
+                                    <ul>
+                                        {e.roles
+                                            .iter()
+                                            .map(|r| {
+                                                view! {
+                                                    <li>
+                                                        <strong>{r.title}</strong>
+                                                        " (" {r.period} ")"
+                                                        {r.notes.map(|n| view! { <span>" — " {n}</span> })}
+                                                    </li>
+                                                }
+                                            })
+                                            .collect_view()}
+                                    </ul>
+                                    {e.link.map(|url| view! {
+                                        <span>"Website: "</span>
+                                        <a href=url target="_blank" rel="noopener noreferrer">{url}</a>
+                                    })}
+                                </li>
+                            }
+                        })
+                        .collect_view()}
+                </ul>
+
+                <h2>"7. Achievements & Events"</h2>
+                <ul>
+                    {achievement_list
+                        .into_iter()
+                        .map(|a| {
+                            view! {
+                                <li>
+                                    <strong>{format!("[{}] {}", a.category, a.title)}</strong>
+                                    " (" {a.context} ") — "
+                                    {a.detail}
+                                </li>
+                            }
+                        })
+                        .collect_view()}
+                </ul>
+
+                <h2>"8. Writing"</h2>
+                <ul>
+                    {posts
+                        .into_iter()
+                        .map(|b| {
+                            let canonical_post = format!("{}/blog/{}", SITE_URL, b.id);
+                            view! {
+                                <li>
+                                    <strong>{b.title}</strong>
+                                    " (" {b.iso_date} ", " {b.read_time} ") — "
+                                    {b.summary}
+                                    " ["
+                                    <A href=format!("/blog/{}", b.id)>{canonical_post}</A>
+                                    " · "
+                                    <a href=b.medium_url target="_blank" rel="noopener noreferrer">"Medium"</a>
+                                    "]"
+                                </li>
+                            }
+                        })
+                        .collect_view()}
+                </ul>
+
+                <h2>"9. Contact & Machine-Readable Endpoints"</h2>
+                <ul>
+                    <li><strong>"Email: "</strong><a href=format!("mailto:{}", EMAIL)>{EMAIL}</a></li>
+                    <li><strong>"Resume: "</strong>"Available on request via email."</li>
+                    <li><strong>"GitHub: "</strong><a href=GITHUB_URL target="_blank" rel="noopener noreferrer">{GITHUB_URL}</a></li>
+                    <li><strong>"LinkedIn: "</strong><a href=LINKEDIN_URL target="_blank" rel="noopener noreferrer">{LINKEDIN_URL}</a></li>
+                    <li><strong>"Concise LLM Index: "</strong><a href="/llms.txt">{format!("{}/llms.txt", SITE_URL)}</a></li>
+                    <li><strong>"Full LLM Context: "</strong><a href="/llms-full.txt">{format!("{}/llms-full.txt", SITE_URL)}</a></li>
+                    <li><strong>"XML Sitemap: "</strong><a href="/sitemap.xml">{format!("{}/sitemap.xml", SITE_URL)}</a></li>
+                    <li><strong>"Robots Directives: "</strong><a href="/robots.txt">{format!("{}/robots.txt", SITE_URL)}</a></li>
+                </ul>
+            </div>
+        </article>
+    }
+}
+
 #[component]
 fn NotFound() -> impl IntoView {
     view! {
-        <Title text="404 — Sagar Hutagi"/>
+        <Title text=format!("404 — {}", NAME)/>
         <Meta name="robots" content="noindex, follow"/>
         <article class="post post-centered">
             <div class="mast">

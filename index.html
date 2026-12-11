@@ -4,8 +4,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sagar Hutagi | Portfolio</title>
-    
+    <title>Sagar Hutagi — Student / Developer / Perpetual Tinkerer</title>
+
     <!-- Favicon & Touch Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -18,39 +18,36 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Portfolio of Sagar Hutagi — projects, writing, and experiments in software and open source.">
-    <meta name="keywords" content="Sagar Hutagi, Student Developer, Rust, Web Development, Linux, Open Source, Portfolio">
+    <meta name="description" content="Computer Science and AI/ML student at PES University, Bengaluru — systems, AI, privacy tools, open source, and hardware experiments.">
+    <meta name="keywords" content="Sagar Hutagi, PES University, Rust, Systems Programming, Linux, Local LLMs, AI Agents, Open Source, Cryptography, Tor, Embedded Systems, Portfolio">
     <meta name="author" content="Sagar Hutagi">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#f6f6f6">
     <link rel="canonical" href="https://sagarhutagi.tech/">
 
-    <!-- Open Graph / Facebook / WhatsApp / LinkedIn / Instagram -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sagarhutagi.tech/">
     <meta property="og:site_name" content="Sagar Hutagi">
-    <meta property="og:title" content="Sagar Hutagi | Portfolio">
-    <meta property="og:description" content="Personal portfolio of Sagar Hutagi — projects, writing, and experiments.">
+    <meta property="og:title" content="Sagar Hutagi — Student / Developer / Perpetual Tinkerer">
+    <meta property="og:description" content="Computer Science and AI/ML student at PES University, Bengaluru — systems, AI, privacy tools, open source, and hardware experiments.">
     <meta property="og:image" content="https://sagarhutagi.tech/og-image.jpg">
     <meta property="og:image:secure_url" content="https://sagarhutagi.tech/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Sagar Hutagi | Portfolio">
+    <meta property="og:image:alt" content="Sagar Hutagi — Portfolio">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://sagarhutagi.tech/">
-    <meta name="twitter:title" content="Sagar Hutagi | Portfolio">
-    <meta name="twitter:description" content="Personal portfolio of Sagar Hutagi — projects, writing, and experiments.">
+    <meta name="twitter:title" content="Sagar Hutagi — Student / Developer / Perpetual Tinkerer">
+    <meta name="twitter:description" content="Computer Science and AI/ML student at PES University, Bengaluru — systems, AI, privacy tools, open source, and hardware experiments.">
     <meta name="twitter:image" content="https://sagarhutagi.tech/og-image.jpg">
-    <meta name="twitter:image:alt" content="Sagar Hutagi | Portfolio">
-
-    <!-- Google Search Console Verification (Replace content with your verification code if using meta tag method) -->
-    <!-- <meta name="google-site-verification" content="YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE" /> -->
+    <meta name="twitter:image:alt" content="Sagar Hutagi — Portfolio">
 
     <!-- Structured Data (JSON-LD) for Search Engines & AI Agents -->
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="site-jsonld">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -58,107 +55,163 @@
           "@type": "Person",
           "@id": "https://sagarhutagi.tech/#person",
           "name": "Sagar Hutagi",
+          "alternateName": "Student / Developer / Perpetual Tinkerer",
           "url": "https://sagarhutagi.tech",
-          "image": "https://sagarhutagi.tech/og-image.jpg",
+          "email": "mailto:sagarmh6364@gmail.com",
+          "image": "https://sagarhutagi.tech/images/sagar.jpeg",
           "sameAs": [
             "https://github.com/sagarhutagi",
             "https://linkedin.com/in/sagarhutagi"
           ],
-          "jobTitle": "Student & Developer",
-          "alumniOf": {
+          "jobTitle": "Computer Science & AI/ML Student",
+          "description": "Computer Science and AI/ML student at PES University, Bengaluru focused on understanding how software and hardware work beneath the surface and building practical tools across layers of the stack.",
+          "affiliation": {
             "@type": "CollegeOrUniversity",
-            "name": "PES University"
+            "@id": "https://sagarhutagi.tech/#pesu",
+            "name": "PES University",
+            "url": "https://pes.edu",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Bengaluru",
+              "addressCountry": "IN"
+            }
           },
+          "alumniOf": {
+            "@id": "https://sagarhutagi.tech/#pesu"
+          },
+          "memberOf": [
+            { "@type": "Organization", "name": "PES OS", "url": "https://pes-opensource.vercel.app/showcase/projects/" },
+            { "@type": "Organization", "name": "The Embrione", "url": "https://www.embrionepes.in/" },
+            { "@type": "Organization", "name": "G Cube", "url": "https://g-cube.vercel.app/" },
+            { "@type": "Organization", "name": "GirlScript Summer of Code" },
+            { "@type": "Organization", "name": "Google Developer Student Clubs" }
+          ],
           "knowsAbout": [
+            "Systems programming and Linux",
+            "Artificial intelligence and machine learning",
+            "Local LLMs and AI agents",
+            "Open-source software",
+            "Privacy engineering and cryptography",
+            "Networking and distributed systems",
+            "Web and application development",
+            "Embedded systems and hardware experimentation",
             "Rust",
-            "WebAssembly",
-            "AI/ML",
-            "Local LLMs (Ollama)",
             "Python",
-            "FastAPI",
+            "Kotlin",
             "TypeScript",
-            "React",
-            "Supabase",
-            "Systems Programming",
             "Tor Hidden Services",
-            "Cryptography (PGP)"
+            "OpenPGP",
+            "Ollama"
           ]
         },
         {
           "@type": "WebSite",
           "@id": "https://sagarhutagi.tech/#website",
           "url": "https://sagarhutagi.tech/",
-          "name": "Sagar Hutagi | Portfolio",
-          "description": "Portfolio of Sagar Hutagi — projects, writing, and experiments in software and open source.",
+          "name": "Sagar Hutagi",
+          "description": "Portfolio of Sagar Hutagi — Computer Science & AI/ML student at PES University, Bengaluru.",
           "author": {
             "@id": "https://sagarhutagi.tech/#person"
           }
         },
         {
           "@type": "ItemList",
-          "name": "Featured Projects by Sagar Hutagi",
+          "@id": "https://sagarhutagi.tech/#projects",
+          "name": "Projects by Sagar Hutagi (Ranked)",
           "itemListElement": [
             {
               "@type": "SoftwareApplication",
               "position": 1,
-              "name": "gimmewifi",
-              "url": "https://sagarhutagi.tech/project/gimmewifi",
-              "description": "Automatic PES University Wi-Fi captive portal sign-in app for Android, Windows, and Linux with multi-account failover and AES-256-GCM local encryption."
-            },
-            {
-              "@type": "SoftwareApplication",
-              "position": 2,
               "name": "PGP Encrypted Chat App",
+              "applicationCategory": "SecurityApplication",
+              "operatingSystem": "Tor Browser, Web",
               "url": "https://sagarhutagi.tech/project/encrypted-chat",
-              "description": "An end-to-end encrypted messaging application operating over Tor hidden services with client-side PGP encryption."
+              "description": "End-to-end encrypted messaging operating over a custom vanity v3 .onion domain with browser-side OpenPGP.js encryption so the backend only ever stores ciphertext."
             },
             {
               "@type": "SoftwareApplication",
               "position": 2,
-              "name": "Black Hole",
-              "url": "https://sagarhutagi.tech/project/black-hole",
-              "description": "An anonymous real-time campus social platform with ephemeral posts and daily midnight purges."
+              "name": "gimmewifi",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Android 10+, Windows, Linux",
+              "url": "https://sagarhutagi.tech/project/gimmewifi",
+              "description": "A minimal Android, Windows, and Linux utility that automatically signs into PES University's Wi-Fi captive portal (rr.pes.edu:8090) with multi-account failover and local AES-256-GCM encryption."
             },
             {
               "@type": "SoftwareApplication",
               "position": 3,
               "name": "AI Code Doctor",
+              "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "Linux, Windows, macOS",
               "url": "https://sagarhutagi.tech/project/ai-code-doctor",
-              "description": "A local-first code analysis tool running language models on-device without cloud APIs."
+              "description": "Local-first code analysis utility pairing a FastAPI backend with Ollama so source code can be reviewed and debugged completely offline."
             },
             {
               "@type": "SoftwareApplication",
               "position": 4,
               "name": "PESU Helper",
+              "applicationCategory": "BrowserApplication",
+              "operatingSystem": "Chromium Browsers (Chrome, Brave, Edge)",
               "url": "https://sagarhutagi.tech/project/pesu-helper",
-              "description": "A browser extension enhancing the PESU Academy portal with automated PDF organization and study tracking."
+              "description": "Browser extension for PESU Academy that injects direct PDF tab/download buttons, names files by unit title, and tracks daily reading time."
             },
             {
               "@type": "CreativeWork",
               "position": 5,
               "name": "Smart Ship",
               "url": "https://sagarhutagi.tech/project/smart-ship",
-              "description": "An electric marine vessel prototype with automated obstacle avoidance, moisture sensing, and solar charging."
+              "description": "Electric watercraft prototype built with solar battery charging, ultrasonic obstacle detection that cuts propulsion, and moisture-triggered hull pumping."
             },
             {
               "@type": "SoftwareApplication",
               "position": 6,
-              "name": "9 Lives",
-              "url": "https://sagarhutagi.tech/project/9-lives",
-              "description": "A game jam puzzle-platformer where sacrificing lives unlocks abilities to solve levels."
+              "name": "Black Hole",
+              "applicationCategory": "SocialNetworkingApplication",
+              "operatingSystem": "Web",
+              "url": "https://sagarhutagi.tech/project/black-hole",
+              "description": "Anonymous campus social feed with randomized per-session handles, hashtag channels, and automated midnight IST thread wipes."
             },
             {
               "@type": "SoftwareApplication",
               "position": 7,
+              "name": "9 Lives",
+              "applicationCategory": "GameApplication",
+              "operatingSystem": "Desktop",
+              "url": "https://sagarhutagi.tech/project/9-lives",
+              "description": "Built in 48 hours for the Delta Time game jam at PESU EC Campus: sacrificing lives grants gravity or vision modifiers needed to solve levels. Placed 1st in Art and 3rd overall."
+            },
+            {
+              "@type": "SoftwareApplication",
+              "position": 8,
               "name": "Notes App",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "Web",
               "url": "https://sagarhutagi.tech/project/notes-app",
-              "description": "A subject-categorized study notes publishing platform for Obsidian-authored notes as PDFs with discussion threads."
+              "description": "Study platform for publishing Obsidian-authored notes as subject-categorized PDFs with in-browser reading and comment threads."
             }
           ]
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26#post",
+          "headline": "My First FOSS Event: IndiaFOSS ‘26",
+          "datePublished": "2026-10-02",
+          "url": "https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26",
+          "description": "Two days at NIMHANS Convention Centre—side-channel AES extraction with ChipWhisperer, hardware stalls, and meeting Kailash Nadh.",
+          "author": {
+            "@id": "https://sagarhutagi.tech/#person"
+          },
+          "isPartOf": {
+            "@id": "https://sagarhutagi.tech/#website"
+          }
         }
       ]
     }
     </script>
+
+    <!-- Machine-Readable AI / Crawler Endpoints -->
+    <link rel="alternate" type="text/plain" title="LLM Context (llms.txt)" href="https://sagarhutagi.tech/llms.txt">
+    <link rel="alternate" type="text/plain" title="LLM Full Context (llms-full.txt)" href="https://sagarhutagi.tech/llms-full.txt">
 
     <!-- Trunk Asset Directives -->
     <link data-trunk rel="icon" type="image/svg+xml" href="public/favicon.svg">
@@ -174,12 +227,32 @@
     <link data-trunk rel="copy-file" href="public/robots.txt">
     <link data-trunk rel="copy-file" href="public/sitemap.xml">
     <link data-trunk rel="copy-file" href="public/llms.txt">
+    <link data-trunk rel="copy-file" href="public/llms-full.txt">
     <link data-trunk rel="copy-file" href="public/_redirects">
     <link data-trunk rel="copy-file" href="public/_headers">
     <link data-trunk rel="copy-dir" href="public/images">
 </head>
 
 <body>
+    <noscript>
+        <main style="max-width:720px;margin:40px auto;padding:0 20px;font-family:Georgia,serif;line-height:1.6;">
+            <h1>Sagar Hutagi — Student / Developer / Perpetual Tinkerer</h1>
+            <p>Computer Science and AI/ML student at PES University, Bengaluru.</p>
+            <p>
+                Structured machine-readable files for crawlers and LLMs:
+                <a href="https://sagarhutagi.tech/llms.txt">/llms.txt</a> ·
+                <a href="https://sagarhutagi.tech/llms-full.txt">/llms-full.txt</a> ·
+                <a href="https://sagarhutagi.tech/sitemap.xml">/sitemap.xml</a>
+            </p>
+            <p>
+                <a href="https://sagarhutagi.tech/projects">Projects</a> ·
+                <a href="https://sagarhutagi.tech/writing">Writing</a> ·
+                <a href="https://sagarhutagi.tech/ai">AI Index</a> ·
+                <a href="https://github.com/sagarhutagi">GitHub</a> ·
+                <a href="mailto:sagarmh6364@gmail.com">sagarmh6364@gmail.com</a>
+            </p>
+        </main>
+    </noscript>
 </body>
 
 </html>

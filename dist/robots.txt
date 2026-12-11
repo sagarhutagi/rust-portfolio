@@ -22,3 +22,5 @@ Allow: /
 
 # Sitemaps and AI Context
 Sitemap: https://sagarhutagi.tech/sitemap.xml
+# Concise LLM overview: https://sagarhutagi.tech/llms.txt
+# Full LLM portfolio dossier: https://sagarhutagi.tech/llms-full.txt

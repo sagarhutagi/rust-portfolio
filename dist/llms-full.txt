@@ -1,0 +1,229 @@
+# Sagar Hutagi — Full Portfolio & Technical Dossier
+
+> Student / Developer / Perpetual Tinkerer
+> Computer Science & AI/ML Student at PES University, Bengaluru, India
+> Last Updated: 11th December 2026
+
+## Canonical Links & Contact
+- Website: https://sagarhutagi.tech/
+- Projects Index: https://sagarhutagi.tech/projects
+- Writing Index: https://sagarhutagi.tech/writing
+- AI / Crawler Index: https://sagarhutagi.tech/ai
+- Concise LLM Index: https://sagarhutagi.tech/llms.txt
+- XML Sitemap: https://sagarhutagi.tech/sitemap.xml
+- GitHub: https://github.com/sagarhutagi
+- LinkedIn: https://linkedin.com/in/sagarhutagi
+- Education: PES University, Bengaluru (https://pes.edu) — Computer Science & AI/ML
+- Email: sagarmh6364@gmail.com
+- Resume: Available on request via email (mailto:sagarmh6364@gmail.com?subject=Resume%20Request)
+
+---
+
+## Profile & Approach
+I'm a Computer Science and AI/ML student at PES University, Bengaluru. I've been using Linux and open-source software for years, exploring different Linux distributions and digging into how software and hardware work beneath the surface rather than only using high-level tools.
+
+My work spans software development, local AI tooling, developer utilities, privacy-preserving web apps, and experimenting with hardware. Outside of tech, I'm usually learning Spanish, playing badminton, and talking to interesting people.
+
+### Core Technical Interests
+- Systems programming and Linux
+- Artificial intelligence and machine learning
+- Local LLMs and AI agents
+- Open-source software
+- Privacy engineering and cryptography
+- Networking and distributed systems
+- Web and application development
+- Embedded systems and hardware experimentation
+
+---
+
+## Currently Exploring (Active Learning Directions)
+Note: These represent active areas of study and experimentation rather than claims of senior/professional expertise or completed work.
+
+- **Systems programming**: Linux internals, operating systems, networking, and low-level software.
+- **AI**: Local LLMs, AI agents, NLP, and practical machine learning.
+- **Open source**: Contributing to established software projects and understanding large codebases.
+- **Privacy and security**: Cryptography, Tor, secure communication, and privacy-preserving applications.
+- **Embedded systems**: ESP32, microcontrollers, and hardware-software integration.
+
+---
+
+## Communities & Roles
+- **PES OS** (https://pes-opensource.vercel.app/showcase/projects/ · May 2026 – Present · Bengaluru, Karnataka, India · Hybrid)
+  - Technical Core (Sep 2026 – Present)
+  - FOPS Member (May 2026 – Present)
+  - Internal Community Member (May 2026 – Sep 2026)
+- **The Embrione** (https://www.embrionepes.in/ · Sep 2025 – Present · Bengaluru, India)
+  - Tech Head (Apr 2026 – Present)
+  - Event Manager (Nov 2025 – Present; Event Management, Communication)
+  - Web Developer (Sep 2025 – Apr 2026; Web Development, MERN Stack)
+- **G Cube** (https://g-cube.vercel.app/ · Feb 2026 – Present · Bengaluru, Karnataka, India · Hybrid)
+  - Game Programmer (Feb 2026 – Present)
+  - Event Manager (Mar 2026 – Present; On-site)
+  - Web Developer (Feb 2026 – Present; Hybrid)
+- **GirlScript Summer of Code** (May 2026 – Nov 2026 · Remote)
+  - Contributor (Part-time)
+- **Google Developer Student Clubs** (Feb 2026 – Oct 2026 · Bengaluru, Karnataka, India)
+  - Technical Member (Part-time)
+- **Aatmatrisha 2026** (https://aatmatrisha.com · Feb 2026 – Apr 2026 · Bengaluru, Karnataka, India · Hybrid)
+  - Tech Volunteer — Helped in the development of the official website (https://aatmatrisha.com) covering Databases and Web Hosting.
+
+---
+
+## Achievements & Events
+- **Selection — GirlScript Summer of Code 2026**: Selected as a Contributor for GirlScript Summer of Code 2026 (May 2026 – Nov 2026).
+- **Leadership — Kodikon 6.0**: Hosted Kodikon 6.0 with The Embrione team and led the tech team as Tech Head.
+- **Award — Delta Time Game Jam (PES University EC Campus)**: Placed 1st in Art and 3rd overall for the 48-hour puzzle-platformer *9 Lives*.
+
+---
+
+## Projects (Ranked Best to Earliest)
+
+### 1. PGP Encrypted Chat App
+- **Status**: Completed / Open Source
+- **Canonical URL**: https://sagarhutagi.tech/project/encrypted-chat
+- **Repository**: https://github.com/sagarhutagi/tor-chat-web
+- **Technologies**: Tor, OpenPGP.js, Supabase, JavaScript
+- **Short Description**: End-to-end encrypted messaging operating over a custom vanity v3 .onion domain with browser-side OpenPGP.js encryption so the backend only ever stores ciphertext.
+- **Problem Being Solved**: Standard messaging apps often expose server locations, retain plaintext or metadata on central servers, and require trusting backend key handling.
+- **Architecture & Implementation**: A browser client handles PGP key-pair generation and message encryption via OpenPGP.js, served locally through Tor on a vanity v3 .onion hidden service. Supabase with Row-Level Security routes ciphertext and public key lookups.
+- **Engineering Decisions**:
+  - Encrypted messages client-side with OpenPGP.js before network transmission so the server only ever handles ciphertext.
+  - Kept generated private keys inside browser localStorage rather than transmitting them to the backend.
+  - Hosted as a Tor v3 hidden service with a custom vanity address prefix (`sagarh`) generated using `mkp224o` across 4 CPU cores.
+  - Used polling-based updates with Supabase Row-Level Security to avoid plaintext metadata retention.
+- **Technical Challenges**:
+  - Generating a recognizable vanity v3 `.onion` address on a 4-core laptop CPU using `mkp224o` (~5 minutes of CPU-bound search).
+  - Managing client-side PGP key identity and encryption/decryption flows entirely in browser storage without exposing private keys.
+- **Technical Concepts Demonstrated**: Client-side asymmetric cryptography (OpenPGP); Tor v3 onion routing and hidden services; Vanity Ed25519 onion key brute-forcing (`mkp224o`); Zero-plaintext backend routing with Row-Level Security.
+
+### 2. gimmewifi
+- **Status**: Active / Released (v1.0.0)
+- **Canonical URL**: https://sagarhutagi.tech/project/gimmewifi
+- **Repository**: https://github.com/sagarhutagi/gimmewifi
+- **Releases**: https://github.com/sagarhutagi/gimmewifi/releases
+- **Technologies**: Kotlin, Android, .NET / Avalonia, AES-256-GCM, Linux
+- **Short Description**: A minimal Android, Windows, and Linux utility that automatically signs into PES University's Wi-Fi captive portal (`rr.pes.edu:8090`) with multi-account failover and local AES-256-GCM encryption.
+- **Problem Being Solved**: Campus and hostel Wi-Fi networks repeatedly require manual login through the `rr.pes.edu:8090` captive portal and fail over poorly when an account hits session limits.
+- **Architecture & Implementation**: Native Kotlin Android client alongside a .NET 10 / Avalonia desktop app and static Linux binaries (`CGO_ENABLED=0`). Detects captive portal states, submits login requests automatically, logs the latest 100 events, and stores credentials locally.
+- **Engineering Decisions**:
+  - Encrypted saved credentials locally with AES-256-GCM (Android Keystore on mobile; `0600`-permission key on desktop) rather than storing plaintext.
+  - Built captive portal detection without requesting Android Location permissions.
+  - Added multi-account failover so another enabled account is tried automatically if one fails or hits a login limit.
+  - Shipped static Linux binaries (`CGO_ENABLED=0`) and XDG autostart support so it runs consistently across Arch, Fedora, Ubuntu, and Debian.
+- **Technical Challenges**:
+  - Handling captive portal detection reliably in the background across MIUI, HyperOS, ColorOS, and Linux desktop environments without Location permission.
+  - Coordinating credential storage, autostart, and identical core behavior across Android (Kotlin) and desktop (Windows / Linux) targets.
+- **Technical Concepts Demonstrated**: Captive portal detection and HTTP session automation; Local authenticated encryption (AES-256-GCM, Android Keystore); Multi-account failover state handling; Cross-platform packaging (Android APK, Windows, static Linux binaries).
+
+### 3. AI Code Doctor
+- **Status**: Completed / Open Source
+- **Canonical URL**: https://sagarhutagi.tech/project/ai-code-doctor
+- **Repository**: https://github.com/sagarhutagi/ai-code-doctor
+- **Technologies**: Python, Ollama, FastAPI, Local AI
+- **Short Description**: Local-first code analysis utility pairing a FastAPI backend with Ollama so source code can be reviewed and debugged completely offline.
+- **Problem Being Solved**: Cloud-hosted coding assistants require uploading source code to third-party APIs and stop working without an internet connection.
+- **Architecture & Implementation**: A Python FastAPI backend (served via uvicorn) communicates with a local Ollama runtime on the user's machine to execute prompt pipelines for explaining, bug-finding, refactoring, documenting, and security review, paired with a web UI.
+- **Engineering Decisions**:
+  - Routed all inference to local Ollama endpoints so no source code leaves the user's machine.
+  - Separated prompt formatting and model communication into a FastAPI service while keeping the frontend lightweight.
+  - Exposed model switching (such as `tinyllama:latest`) to match available local hardware memory and CPU.
+- **Technical Challenges**:
+  - Running responsive local LLM inference and prompt diagnostics on modest laptop hardware (such as a 4 GB RAM i3-1005G1 system).
+- **Technical Concepts Demonstrated**: Local LLM inference with Ollama; REST API orchestration with FastAPI; Privacy-preserving offline developer tooling.
+
+### 4. PESU Helper
+- **Status**: Completed / Open Source
+- **Canonical URL**: https://sagarhutagi.tech/project/pesu-helper
+- **Repository**: https://github.com/sagarhutagi/pesu-helper-extension
+- **Technologies**: JavaScript, WebExtensions, DOM Injection
+- **Short Description**: Browser extension for PESU Academy that injects direct PDF tab/download buttons, names files by unit title, and tracks daily reading time.
+- **Problem Being Solved**: The PESU Academy portal embeds PDFs inside nested frames and names downloaded files with generic IDs, forcing students to manually rename and organize materials.
+- **Architecture & Implementation**: A Manifest-based Chromium browser extension built with vanilla JavaScript, Chrome Extension storage APIs, and DOM injection into portal pages alongside an extension study dashboard.
+- **Engineering Decisions**:
+  - Used direct DOM injection on portal PDF frames to surface one-click Open in New Tab and Download controls.
+  - Derived downloaded filenames automatically from course unit and topic titles.
+  - Synced enrolled courses from the My Courses page into `chrome.storage.local` to support per-unit tracking (Theory, Numericals, Revision 1, Revision 2) filtered by ISA 1, ISA 2, and ESA exams.
+  - Kept the extension dependency-free in vanilla JavaScript for straightforward unpacked installation.
+- **Technical Challenges**:
+  - Inspecting and injecting UI controls reliably into nested portal iframes and extracting accurate topic metadata from DOM state.
+  - Maintaining a live daily active-reading timer with automatic daily resets and persistent history in extension storage.
+- **Technical Concepts Demonstrated**: Browser extension architecture and DOM injection; Local state persistence via WebExtension Storage APIs; Workflow automation for legacy web portals.
+
+### 5. Smart Ship
+- **Status**: Completed Prototype
+- **Canonical URL**: https://sagarhutagi.tech/project/smart-ship
+- **Demo Video**: https://drive.google.com/file/d/1BZz6glL9o3w-IC6s5pwm-dUTCaBAwCi-/view
+- **Technologies**: IoT, Embedded, Sensors, Solar
+- **Short Description**: Electric watercraft prototype built with solar battery charging, ultrasonic obstacle detection that cuts propulsion, and moisture-triggered hull pumping.
+- **Problem Being Solved**: Small watercraft often rely on fossil fuels and lack basic automated collision prevention, hull leak mitigation, and ambient navigation lighting.
+- **Architecture & Implementation**: A physical wooden hull prototype combining electric motor propulsion, onboard batteries with solar panel charging, an ultrasonic forward obstacle sensor, an internal moisture-triggered bilge pump, an LDR dusk/dawn light controller, and rudder steering.
+- **Engineering Decisions**:
+  - Paired electric propulsion with solar battery charging to eliminate fuel usage on the prototype vessel.
+  - Wired ultrasonic distance sensing directly to motor cutoff logic to halt forward propulsion before impact.
+  - Added an automated moisture-sensing bilge pump and LDR-driven navigation lights for autonomous safety behaviors.
+- **Technical Challenges**:
+  - Waterproofing and testing sensor thresholds, bilge pumping, and propulsion control directly on water.
+- **Technical Concepts Demonstrated**: Embedded sensor-actuator loops; Ultrasonic obstacle avoidance; Solar-charged DC power systems; Hardware-software integration.
+
+### 6. Black Hole
+- **Status**: Completed / Open Source
+- **Canonical URL**: https://sagarhutagi.tech/project/black-hole
+- **Repository**: https://github.com/sagarhutagi/blackhole
+- **Technologies**: React, TypeScript, Supabase, Tailwind CSS
+- **Short Description**: Anonymous campus social feed with randomized per-session handles, hashtag channels, and automated midnight IST thread wipes.
+- **Problem Being Solved**: Traditional campus forums tie posts to persistent profiles, discouraging candid discussions and accumulating stale threads.
+- **Architecture & Implementation**: React 19 + TypeScript + Tailwind CSS frontend (built with Vite) backed by Supabase PostgreSQL, Auth, and Realtime subscriptions for live feeds, presence tracking, hashtag channels, Hall of Fame reactions, and midnight IST purges.
+- **Engineering Decisions**:
+  - Assigned randomized handles per session rather than persistent user profiles to keep discussion content-focused.
+  - Used Supabase Realtime subscriptions for instant message delivery, online user counts, and reactions.
+  - Scheduled automated midnight IST purges to keep campus threads ephemeral.
+- **Technical Challenges**:
+  - Synchronizing real-time presence, hashtag group feeds, and reaction counts cleanly with ephemeral midnight purge behavior.
+- **Technical Concepts Demonstrated**: Realtime publish-subscribe web architecture; PostgreSQL and Supabase Realtime; Ephemeral data lifecycle design.
+
+### 7. 9 Lives
+- **Status**: Completed (48h Game Jam · 1st in Art, 3rd Overall)
+- **Canonical URL**: https://sagarhutagi.tech/project/9-lives
+- **Technologies**: Game Dev, Level Design, 48h Jam, 1st in Art
+- **Short Description**: Built in 48 hours for the Delta Time game jam at PESU EC Campus: sacrificing lives grants gravity or vision modifiers needed to solve levels. Placed 1st in Art and 3rd overall.
+- **Problem Being Solved**: Designed around the Delta Time game jam prompt "Death is not the end," turning failure into a core puzzle-solving tool.
+- **Architecture & Implementation**: A 2D puzzle-platformer where a cat navigates multi-biome levels; each sacrificed life grants a gameplay modifier (such as altered gravity or vision changes) needed to unlock level progression.
+- **Engineering Decisions**:
+  - Tied level puzzles directly to sacrificing lives so death acts as a deliberate mechanic rather than a reset penalty.
+  - Scoped level layouts, physics, and modifiers to ship a playable multi-level build within the 48-hour jam deadline.
+- **Technical Challenges**:
+  - Designing puzzle levels that remain solvable and intuitive across sequential gravity and vision modifier states under a 48-hour time constraint.
+- **Technical Concepts Demonstrated**: Gameplay mechanics and state-modifier programming; Puzzle level design; Rapid prototyping under jam constraints.
+
+### 8. Notes App
+- **Status**: Completed
+- **Canonical URL**: https://sagarhutagi.tech/project/notes-app
+- **Technologies**: Obsidian, PDF, Web App
+- **Short Description**: Study platform for publishing Obsidian-authored notes as subject-categorized PDFs with in-browser reading and comment threads.
+- **Problem Being Solved**: Students sharing Markdown/Obsidian study notes needed a central, subject-organized place to read notes directly in the browser and discuss topics per document.
+- **Architecture & Implementation**: Web archive pairing locally authored Obsidian notes exported as PDFs with subject categorization, an embedded in-browser PDF viewer, and per-note comment sections.
+- **Engineering Decisions**:
+  - Kept note authoring in Obsidian Markdown and standardized publishing via PDF for consistent formatting across devices.
+  - Embedded PDF viewing directly on the page next to per-note discussion threads so peers do not need to download files first.
+- **Technical Challenges**:
+  - Balancing clean in-browser PDF presentation with subject navigation and per-document discussion threads.
+- **Technical Concepts Demonstrated**: Document publishing workflows (Obsidian to PDF); Embedded browser document viewing; Subject taxonomy and threaded peer discussion.
+
+---
+
+## Writing
+
+### My First FOSS Event: IndiaFOSS ‘26
+- **Canonical URL**: https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26
+- **Original Publication**: https://medium.com/@sagarmh6364/my-first-foss-event-indiafoss-26-1271809c0335
+- **Published**: 2026-10-02 (3 min read)
+- **Tags**: FOSS, Linux, Hardware Security, Community
+- **Summary**: Two days at NIMHANS Convention Centre—side-channel AES extraction with ChipWhisperer, hardware stalls, and meeting Kailash Nadh.
+- **Article Content**:
+  I've been using Linux and Open Source Software for years now and I love 'Distro Hopping'. Since I'm a student I can't always afford proprietary software from the pocket money I get. I always try to find the free alternative to paid software. That's why I loved the concept of FOSS from the start.
+
+  I am also in a college community called OSIRIS at PES University which has people who also love Open Source, and we attended the event together. Since it was my first Tech/FOSS event, my plan was simple—attend talks in the domains I'm interested in and talk to as many people as possible.
+
+  The event was 2 days long (Sept 26th and 27th) from 9am to 5pm, featuring talks and many hardware and software stalls (including a document scanner, custom-built stream deck, and Flipper Zero). One talk that stood out was "Extracting AES Keys from Embedded Devices Using Open Source Hardware," demonstrating how power-consumption side channels captured with ChipWhisperer can recover a 256-bit AES key.
+
+  I also got to meet Kailash Nadh (CTO of Zerodha), the developer of EndeavourOS, and engineers working at quant companies, Cloudflare, and KDE.
