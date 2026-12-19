@@ -322,7 +322,7 @@ pub fn App() -> impl IntoView {
     });
 
     view! {
-        <Title text=format!("{} — {}", NAME, IDENTITY)/>
+        <Title text=format!("{} — Developer & Tinkerer", NAME)/>
         <div class=move || if is_dark.get() { "page-bg theme-dark" } else { "page-bg" }>
             <Router>
                 <section class="container wrap">
@@ -410,7 +410,7 @@ fn Home() -> impl IntoView {
     let achievement_list = achievements();
 
     let canonical = format!("{}/", SITE_URL);
-    let home_title = format!("{} — {}", NAME, IDENTITY);
+    let home_title = format!("{} — Developer & Tinkerer", NAME);
     let home_desc = "Computer Science and AI/ML student at PES University, Bengaluru — systems, AI, privacy tools, open source, and hardware experiments.";
 
     view! {
