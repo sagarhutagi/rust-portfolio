@@ -657,6 +657,31 @@ fn Home() -> impl IntoView {
                     .collect_view()}
             </ul>
         </section>
+
+        <section class="recent-posts" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">"Contact"</h2>
+            <ul>
+                <li>
+                    <span class="date meta-col">"Email"</span>
+                    <a href=format!("mailto:{}", EMAIL)>{EMAIL}</a>
+                </li>
+                <li>
+                    <span class="date meta-col">"GitHub"</span>
+                    <a href=GITHUB_URL target="_blank" rel="noopener noreferrer">{GITHUB_URL}</a>
+                </li>
+                <li>
+                    <span class="date meta-col">"LinkedIn"</span>
+                    <a href=LINKEDIN_URL target="_blank" rel="noopener noreferrer">{LINKEDIN_URL}</a>
+                </li>
+                <li>
+                    <span class="date meta-col">"Resume"</span>
+                    <a href=format!(
+                        "mailto:{}?subject=Resume%20Request&body=Hi%20Sagar%2C%0A%0AI%20came%20across%20your%20website%20and%20would%20like%20to%20request%20a%20copy%20of%20your%20resume.%0A%0AThanks!",
+                        EMAIL
+                    )>"Request via email →"</a>
+                </li>
+            </ul>
+        </section>
     }
 }
 
