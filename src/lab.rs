@@ -178,7 +178,7 @@ pub fn search_portfolio(query: &str) -> Vec<SearchResult> {
                 kind: "Interest",
                 title: item.area.to_string(),
                 snippet: item.focus.to_string(),
-                href: Some("/ai".to_string()),
+                href: None,
                 external_url: None,
                 score: s,
             });
