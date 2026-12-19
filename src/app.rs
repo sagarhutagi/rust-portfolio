@@ -36,15 +36,19 @@ export function run_theme_transition(x, y, btn, apply) {
     }
     let cx = x;
     let cy = y;
-    if ((cx === 0 && cy === 0) && btn && typeof btn.getBoundingClientRect === 'function') {
+    if (btn && typeof btn.getBoundingClientRect === 'function') {
         const rect = btn.getBoundingClientRect();
         cx = rect.left + rect.width / 2;
         cy = rect.top + rect.height / 2;
     }
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = document.documentElement.clientHeight || window.innerHeight;
     const maxRadius = Math.hypot(
-        Math.max(cx, window.innerWidth - cx),
-        Math.max(cy, window.innerHeight - cy)
+        Math.max(cx, vw - cx),
+        Math.max(cy, vh - cy)
     );
+    const duration = 750;
+    const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
     const transition = document.startViewTransition(() => {
         apply();
     });
@@ -57,7 +61,7 @@ export function run_theme_transition(x, y, btn, apply) {
                 { transform: 'scale(1)' }
             ],
             {
-                duration: 450,
+                duration: 400,
                 easing: 'ease-out'
             }
         );
@@ -69,23 +73,24 @@ export function run_theme_transition(x, y, btn, apply) {
                     { transform: 'rotate(0deg) scale(1)', opacity: 1 }
                 ],
                 {
-                    duration: 380,
-                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                    duration: 360,
+                    easing
                 }
             );
         }
     }
+    const diameter = maxRadius * 2;
     const ring = document.createElement('span');
-    ring.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:0;height:0;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border:2px solid rgba(128,128,128,0.45);box-shadow:0 0 24px rgba(128,128,128,0.2);`;
+    ring.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:${diameter}px;height:${diameter}px;border-radius:50%;pointer-events:none;z-index:9999;border:2px solid rgba(128,128,128,0.4);will-change:transform,opacity;transform:translate(-50%,-50%) scale(0);opacity:0;`;
     document.body.appendChild(ring);
     const ringAnim = ring.animate(
         [
-            { width: '0px', height: '0px', opacity: 0.8 },
-            { width: `${maxRadius * 2}px`, height: `${maxRadius * 2}px`, opacity: 0 }
+            { transform: 'translate(-50%, -50%) scale(0)', opacity: 0.75 },
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 }
         ],
         {
-            duration: 1150,
-            easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            duration,
+            easing
         }
     );
     ringAnim.onfinish = () => ring.remove();
@@ -96,8 +101,8 @@ export function run_theme_transition(x, y, btn, apply) {
                 { clipPath: `circle(${maxRadius}px at ${cx}px ${cy}px)` }
             ],
             {
-                duration: 1150,
-                easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                duration,
+                easing,
                 pseudoElement: '::view-transition-new(root)'
             }
         );
