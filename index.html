@@ -23,6 +23,19 @@
     <meta name="author" content="Sagar Hutagi">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#f6f6f6">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (dark) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                    var meta = document.querySelector('meta[name="theme-color"]');
+                    if (meta) meta.setAttribute("content", "#0d0d0c");
+                }
+            } catch (_) {}
+        })();
+    </script>
     <link rel="canonical" href="https://sagarhutagi.tech/">
 
     <!-- Open Graph -->
@@ -223,6 +236,7 @@
     <link rel="alternate" type="text/plain" title="LLM Full Context (llms-full.txt)" href="https://sagarhutagi.tech/llms-full.txt">
 
     <!-- Trunk Asset Directives -->
+    <link data-trunk rel="rust" data-bin="portfolio" data-wasm-opt="0">
     <link data-trunk rel="icon" type="image/svg+xml" href="public/favicon.svg">
     <link data-trunk rel="copy-file" href="public/favicon.svg">
     <link data-trunk rel="copy-file" href="public/favicon-32x32.png">
@@ -245,7 +259,7 @@
 <body>
     <noscript>
         <main style="max-width:720px;margin:40px auto;padding:0 20px;font-family:Georgia,serif;line-height:1.6;">
-            <h1>Sagar Hutagi — Student / Developer / Perpetual Tinkerer</h1>
+            <h1>Sagar Hutagi — Developer &amp; Tinkerer</h1>
             <p>Computer Science and AI/ML student at PES University, Bengaluru.</p>
             <p>
                 Structured machine-readable files for crawlers and LLMs:

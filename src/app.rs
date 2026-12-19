@@ -112,6 +112,48 @@ extern "C" {
 #[derive(Clone, Copy)]
 struct ThemeState(RwSignal<bool>);
 
+fn initial_theme_is_dark() -> bool {
+    let Some(w) = web_sys::window() else {
+        return false;
+    };
+    if let Ok(Some(storage)) = w.local_storage() {
+        if let Ok(Some(saved)) = storage.get_item("theme") {
+            if saved == "dark" {
+                return true;
+            }
+            if saved == "light" {
+                return false;
+            }
+        }
+    }
+    w.match_media("(prefers-color-scheme: dark)")
+        .ok()
+        .flatten()
+        .map(|m| m.matches())
+        .unwrap_or(false)
+}
+
+fn apply_theme_to_dom(dark: bool) {
+    let Some(w) = web_sys::window() else {
+        return;
+    };
+    if let Ok(Some(storage)) = w.local_storage() {
+        let _ = storage.set_item("theme", if dark { "dark" } else { "light" });
+    }
+    if let Some(doc) = w.document() {
+        if let Some(root) = doc.document_element() {
+            let _ = root.set_attribute("data-theme", if dark { "dark" } else { "light" });
+        }
+        if let Ok(Some(bg)) = doc.query_selector(".page-bg") {
+            let class_name = if dark { "page-bg theme-dark" } else { "page-bg" };
+            let _ = bg.set_attribute("class", class_name);
+        }
+        if let Ok(Some(meta)) = doc.query_selector("meta[name='theme-color']") {
+            let _ = meta.set_attribute("content", if dark { "#0d0d0c" } else { "#f6f6f6" });
+        }
+    }
+}
+
 // ─────────────────────────────
 // LOGO & HEADER
 // ─────────────────────────────
@@ -187,22 +229,7 @@ fn SiteHeader() -> impl IntoView {
                         let apply = Closure::once_into_js(move || {
                             let next_dark = !is_dark.get_untracked();
                             is_dark.set(next_dark);
-                            if let Some(doc) = web_sys::window().and_then(|w| w.document()) {
-                                if let Some(root) = doc.document_element() {
-                                    let _ = root.set_attribute(
-                                        "data-theme",
-                                        if next_dark { "dark" } else { "light" },
-                                    );
-                                }
-                                if let Ok(Some(bg)) = doc.query_selector(".page-bg") {
-                                    let class_name = if next_dark {
-                                        "page-bg theme-dark"
-                                    } else {
-                                        "page-bg"
-                                    };
-                                    let _ = bg.set_attribute("class", class_name);
-                                }
-                            }
+                            apply_theme_to_dom(next_dark);
                         });
                         run_theme_transition(x, y, btn, &apply);
                     }
@@ -308,17 +335,11 @@ fn ScrollToTopButton() -> impl IntoView {
 pub fn App() -> impl IntoView {
     provide_meta_context();
 
-    let is_dark = RwSignal::new(false);
+    let is_dark = RwSignal::new(initial_theme_is_dark());
     provide_context(ThemeState(is_dark));
 
     Effect::new(move |_| {
-        let dark = is_dark.get();
-        if let Some(root) = web_sys::window()
-            .and_then(|w| w.document())
-            .and_then(|d| d.document_element())
-        {
-            let _ = root.set_attribute("data-theme", if dark { "dark" } else { "light" });
-        }
+        apply_theme_to_dom(is_dark.get());
     });
 
     view! {
