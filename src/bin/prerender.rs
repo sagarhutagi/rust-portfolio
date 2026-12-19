@@ -224,5 +224,44 @@ fn main() {
         fs::write(out_dir.join("index.html"), rendered).expect("write route index.html");
     }
 
-    println!("Prerendered {} route HTML files into dist/", count);
+    let today = std::process::Command::new("date")
+        .args(["-u", "+%Y-%m-%d"])
+        .output()
+        .ok()
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "2026-12-19".to_string());
+
+    let mut sitemap = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
+    let static_entries = [
+        ("", "1.0"),
+        ("/projects", "0.9"),
+        ("/writing", "0.8"),
+        ("/ai", "0.8"),
+        ("/llms.txt", "0.8"),
+        ("/llms-full.txt", "0.8"),
+    ];
+    for (path, prio) in static_entries {
+        sitemap.push_str(&format!(
+            "  <url>\n    <loc>{}{}</loc>\n    <lastmod>{}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{}</priority>\n  </url>\n",
+            SITE_URL, path, today, prio
+        ));
+    }
+    for p in projects() {
+        sitemap.push_str(&format!(
+            "  <url>\n    <loc>{}/project/{}</loc>\n    <lastmod>{}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n",
+            SITE_URL, p.id, today
+        ));
+    }
+    for b in blog_posts() {
+        sitemap.push_str(&format!(
+            "  <url>\n    <loc>{}/blog/{}</loc>\n    <lastmod>{}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n",
+            SITE_URL, b.id, today
+        ));
+    }
+    sitemap.push_str("</urlset>\n");
+    fs::write(dist_dir.join("sitemap.xml"), sitemap).expect("write dist/sitemap.xml");
+
+    println!("Prerendered {} route HTML files and sitemap.xml into dist/", count);
 }

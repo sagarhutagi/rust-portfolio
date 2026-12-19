@@ -414,10 +414,14 @@ fn Home() -> impl IntoView {
 
     let slide_count = slides.len();
     let (slide_idx, set_slide_idx) = signal(0usize);
+    let (slide_paused, set_slide_paused) = signal(false);
+    let (copied_email, set_copied_email) = signal(false);
 
     if let Ok(handle) = set_interval_with_handle(
         move || {
-            set_slide_idx.update(|i| *i = (*i + 1) % slide_count);
+            if !slide_paused.get_untracked() {
+                set_slide_idx.update(|i| *i = (*i + 1) % slide_count);
+            }
         },
         std::time::Duration::from_millis(7000),
     ) {
@@ -498,7 +502,28 @@ fn Home() -> impl IntoView {
                 </p>
             </div>
 
-            <div class="slideshow" aria-label="Photos from projects and events">
+            <div
+                class="slideshow"
+                tabindex="0"
+                aria-label="Photos from projects and events (use left or right arrow keys to navigate)"
+                on:mouseenter=move |_| set_slide_paused.set(true)
+                on:mouseleave=move |_| set_slide_paused.set(false)
+                on:focusin=move |_| set_slide_paused.set(true)
+                on:focusout=move |_| set_slide_paused.set(false)
+                on:keydown=move |ev: ev::KeyboardEvent| {
+                    match ev.key().as_str() {
+                        "ArrowRight" => {
+                            ev.prevent_default();
+                            set_slide_idx.update(|i| *i = (*i + 1) % slide_count);
+                        }
+                        "ArrowLeft" => {
+                            ev.prevent_default();
+                            set_slide_idx.update(|i| *i = (*i + slide_count - 1) % slide_count);
+                        }
+                        _ => {}
+                    }
+                }
+            >
                 {slides
                     .into_iter()
                     .enumerate()
@@ -663,7 +688,26 @@ fn Home() -> impl IntoView {
             <ul>
                 <li>
                     <span class="date meta-col">"Email"</span>
-                    <a href=format!("mailto:{}", EMAIL)>{EMAIL}</a>
+                    <span class="contact-email-wrap">
+                        <a href=format!("mailto:{}", EMAIL)>{EMAIL}</a>
+                        <button
+                            type="button"
+                            class="copy-email-btn"
+                            aria-label="Copy email address"
+                            on:click=move |_| {
+                                if let Some(w) = web_sys::window() {
+                                    let _ = w.navigator().clipboard().write_text(EMAIL);
+                                    set_copied_email.set(true);
+                                    set_timeout(
+                                        move || set_copied_email.set(false),
+                                        std::time::Duration::from_millis(1800),
+                                    );
+                                }
+                            }
+                        >
+                            {move || if copied_email.get() { "copied" } else { "copy" }}
+                        </button>
+                    </span>
                 </li>
                 <li>
                     <span class="date meta-col">"GitHub"</span>
