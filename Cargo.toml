@@ -10,7 +10,7 @@ default-run = "portfolio"
 leptos = { version = "0.8", features = ["csr"] }
 leptos_meta = { version = "0.8" }
 leptos_router = { version = "0.8" }
-web-sys = { version = "0.3", features = ["Clipboard", "Document", "Element", "HtmlElement", "KeyboardEvent", "MediaQueryList", "MouseEvent", "Navigator", "ScrollBehavior", "ScrollToOptions", "Storage", "Window"] }
+web-sys = { version = "0.3", features = ["Clipboard", "Document", "Element", "HtmlElement", "KeyboardEvent", "MediaQueryList", "MouseEvent", "Navigator", "Performance", "ScrollBehavior", "ScrollToOptions", "Storage", "Window"] }
 wasm-bindgen = "0.2"
 
 # utils
@@ -20,7 +20,7 @@ wasm-bindgen = "0.2"
 
 [dev-dependencies]
 wasm-bindgen = "0.2"
-web-sys = { version = "0.3", features = ["Clipboard", "Document", "Element", "HtmlElement", "KeyboardEvent", "MediaQueryList", "MouseEvent", "Navigator", "ScrollBehavior", "ScrollToOptions", "Storage", "Window"] }
+web-sys = { version = "0.3", features = ["Clipboard", "Document", "Element", "HtmlElement", "KeyboardEvent", "MediaQueryList", "MouseEvent", "Navigator", "Performance", "ScrollBehavior", "ScrollToOptions", "Storage", "Window"] }
 
 
 [profile.release]

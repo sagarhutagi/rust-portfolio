@@ -15,19 +15,45 @@ fn html_escape(s: &str) -> String {
         .replace('>', "&gt;")
 }
 
-fn replace_tag_line(html: &str, needle: &str, replacement_line: &str) -> String {
-    let mut out = String::with_capacity(html.len());
-    let mut replaced = false;
-    for line in html.lines() {
-        if !replaced && line.contains(needle) {
-            out.push_str(replacement_line);
-            replaced = true;
-        } else {
-            out.push_str(line);
+fn replace_title(html: &str, new_title: &str) -> String {
+    if let Some(start) = html.find("<title>") {
+        if let Some(rel_end) = html[start..].find("</title>") {
+            let end = start + rel_end + "</title>".len();
+            let mut out = String::with_capacity(html.len());
+            out.push_str(&html[..start]);
+            out.push_str(&format!("<title>{}</title>", new_title));
+            out.push_str(&html[end..]);
+            return out;
         }
-        out.push('\n');
     }
-    out
+    html.to_string()
+}
+
+fn find_attr_pos(html: &str, attr_key: &str, attr_val: &str) -> Option<usize> {
+    let quoted = format!("{}=\"{}\"", attr_key, attr_val);
+    if let Some(pos) = html.find(&quoted) {
+        return Some(pos);
+    }
+    let unquoted_space = format!("{}={} ", attr_key, attr_val);
+    if let Some(pos) = html.find(&unquoted_space) {
+        return Some(pos);
+    }
+    let unquoted_end = format!("{}={}>", attr_key, attr_val);
+    html.find(&unquoted_end)
+}
+
+fn replace_single_tag(html: &str, attr_key: &str, attr_val: &str, new_tag: &str) -> String {
+    if let Some(pos) = find_attr_pos(html, attr_key, attr_val) {
+        if let (Some(tag_start), Some(rel_end)) = (html[..pos].rfind('<'), html[pos..].find('>')) {
+            let tag_end = pos + rel_end + 1;
+            let mut out = String::with_capacity(html.len());
+            out.push_str(&html[..tag_start]);
+            out.push_str(new_tag);
+            out.push_str(&html[tag_end..]);
+            return out;
+        }
+    }
+    html.to_string()
 }
 
 fn replace_noscript(html: &str, inner_html: &str) -> String {
@@ -61,66 +87,78 @@ fn render_route_html(base_html: &str, meta: &RouteMeta) -> String {
     let img = html_escape(&meta.image);
 
     let mut html = base_html.to_string();
-    html = replace_tag_line(&html, "<title>", &format!("    <title>{}</title>", t));
-    html = replace_tag_line(
+    html = replace_title(&html, &t);
+    html = replace_single_tag(
         &html,
-        "name=\"description\"",
-        &format!("    <meta name=\"description\" content=\"{}\">", d),
+        "name",
+        "description",
+        &format!("<meta name=\"description\" content=\"{}\">", d),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "rel=\"canonical\"",
-        &format!("    <link rel=\"canonical\" href=\"{}\">", u),
+        "rel",
+        "canonical",
+        &format!("<link rel=\"canonical\" href=\"{}\">", u),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "property=\"og:type\"",
-        &format!("    <meta property=\"og:type\" content=\"{}\">", meta.og_type),
+        "property",
+        "og:type",
+        &format!("<meta property=\"og:type\" content=\"{}\">", meta.og_type),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "property=\"og:url\"",
-        &format!("    <meta property=\"og:url\" content=\"{}\">", u),
+        "property",
+        "og:url",
+        &format!("<meta property=\"og:url\" content=\"{}\">", u),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "property=\"og:title\"",
-        &format!("    <meta property=\"og:title\" content=\"{}\">", t),
+        "property",
+        "og:title",
+        &format!("<meta property=\"og:title\" content=\"{}\">", t),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "property=\"og:description\"",
-        &format!("    <meta property=\"og:description\" content=\"{}\">", d),
+        "property",
+        "og:description",
+        &format!("<meta property=\"og:description\" content=\"{}\">", d),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "property=\"og:image\"",
-        &format!("    <meta property=\"og:image\" content=\"{}\">", img),
+        "property",
+        "og:image",
+        &format!("<meta property=\"og:image\" content=\"{}\">", img),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "property=\"og:image:secure_url\"",
-        &format!("    <meta property=\"og:image:secure_url\" content=\"{}\">", img),
+        "property",
+        "og:image:secure_url",
+        &format!("<meta property=\"og:image:secure_url\" content=\"{}\">", img),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "name=\"twitter:url\"",
-        &format!("    <meta name=\"twitter:url\" content=\"{}\">", u),
+        "name",
+        "twitter:url",
+        &format!("<meta name=\"twitter:url\" content=\"{}\">", u),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "name=\"twitter:title\"",
-        &format!("    <meta name=\"twitter:title\" content=\"{}\">", t),
+        "name",
+        "twitter:title",
+        &format!("<meta name=\"twitter:title\" content=\"{}\">", t),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "name=\"twitter:description\"",
-        &format!("    <meta name=\"twitter:description\" content=\"{}\">", d),
+        "name",
+        "twitter:description",
+        &format!("<meta name=\"twitter:description\" content=\"{}\">", d),
     );
-    html = replace_tag_line(
+    html = replace_single_tag(
         &html,
-        "name=\"twitter:image\"",
-        &format!("    <meta name=\"twitter:image\" content=\"{}\">", img),
+        "name",
+        "twitter:image",
+        &format!("<meta name=\"twitter:image\" content=\"{}\">", img),
     );
     html = replace_noscript(&html, &meta.noscript);
     html
@@ -264,4 +302,29 @@ fn main() {
     fs::write(dist_dir.join("sitemap.xml"), sitemap).expect("write dist/sitemap.xml");
 
     println!("Prerendered {} route HTML files and sitemap.xml into dist/", count);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn prerender_preserves_minified_head_and_jsonld_script() {
+        let sample = "<!doctype html><html lang=en><meta charset=utf-8><title>Old</title><meta content=\"Old desc\" name=description><link href=https://sagarhutagi.tech/ rel=canonical><meta content=website property=og:type><meta content=https://sagarhutagi.tech/ property=og:url><meta content=\"Old\" property=og:title><meta content=\"Old desc\" property=og:description><meta content=https://sagarhutagi.tech/og.jpg property=og:image><meta content=https://sagarhutagi.tech/og.jpg property=og:image:secure_url><meta content=https://sagarhutagi.tech/ name=twitter:url><meta content=\"Old\" name=twitter:title><meta content=\"Old desc\" name=twitter:description><meta content=https://sagarhutagi.tech/og.jpg name=twitter:image><script id=site-jsonld type=application/ld+json>\n{\"@context\":\"https://schema.org\"}\n</script></head><body><noscript>old</noscript></body></html>";
+        let meta = RouteMeta {
+            rel_dir: "projects".to_string(),
+            title: "Projects — Sagar Hutagi".to_string(),
+            desc: "New desc".to_string(),
+            canonical: "https://sagarhutagi.tech/projects".to_string(),
+            og_type: "website",
+            image: "https://sagarhutagi.tech/og-image.jpg".to_string(),
+            noscript: "<main>Projects</main>".to_string(),
+        };
+        let out = render_route_html(sample, &meta);
+        assert!(out.starts_with("<!doctype html><html lang=en>"));
+        assert!(out.contains("<title>Projects — Sagar Hutagi</title>"));
+        assert!(out.contains("<link rel=\"canonical\" href=\"https://sagarhutagi.tech/projects\">"));
+        assert!(out.contains("<script id=site-jsonld type=application/ld+json>"));
+        assert!(out.contains("<main>Projects</main>"));
+    }
 }

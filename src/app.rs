@@ -16,6 +16,10 @@ use crate::data::{
     APPROACH_SUMMARY, CORE_INTERESTS, EMAIL, GITHUB_URL, IDENTITY, LAST_UPDATED, LINKEDIN_URL,
     LOCATION, NAME, ROLE, SITE_URL, UNIVERSITY_NAME, UNIVERSITY_URL,
 };
+use crate::lab::{
+    expected_attempts, format_duration_secs, format_with_commas, is_valid_onion_prefix,
+    mine_onion_batch, search_portfolio,
+};
 
 fn scroll_to_top() {
     if let Some(window) = web_sys::window() {
@@ -376,6 +380,259 @@ pub fn App() -> impl IntoView {
     }
 }
 
+#[component]
+fn AskPortfolio() -> impl IntoView {
+    let (query, set_query) = signal(String::new());
+    let results = Memo::new(move |_| search_portfolio(&query.get()));
+
+    view! {
+        <div class="ask-inline">
+            <input
+                type="search"
+                class="ask-inline-input"
+                placeholder="search projects, writing, stack..."
+                aria-label="Search portfolio locally"
+                prop:value=move || query.get()
+                on:input=move |ev| set_query.set(event_target_value(&ev))
+            />
+            {move || {
+                let q = query.get();
+                if q.trim().is_empty() {
+                    return ().into_any();
+                }
+                let hits = results.get();
+                if hits.is_empty() {
+                    return view! {
+                        <p class="lab-empty">"No direct match found — try keywords like rust, tor, esp32, ai, or gssoc."</p>
+                    }.into_any();
+                }
+                view! {
+                    <ul class="ask-results">
+                        {hits
+                            .into_iter()
+                            .map(|r| {
+                                view! {
+                                    <li>
+                                        <span class="date">{r.kind}</span>
+                                        <span class="proj-entry">
+                                            {if let Some(href) = r.href {
+                                                view! { <A href=href>{r.title}</A> }.into_any()
+                                            } else if let Some(url) = r.external_url {
+                                                view! { <a href=url target="_blank" rel="noopener noreferrer">{r.title}</a> }.into_any()
+                                            } else {
+                                                view! { <strong>{r.title}</strong> }.into_any()
+                                            }}
+                                            <span class="proj-sep">" — "</span>
+                                            <span class="proj-short">{r.snippet}</span>
+                                        </span>
+                                    </li>
+                                }
+                            })
+                            .collect_view()}
+                    </ul>
+                }.into_any()
+            }}
+        </div>
+    }
+}
+
+#[component]
+fn VanityOnionMiner() -> impl IntoView {
+    let (prefix, set_prefix) = signal("sa".to_string());
+    let (mining, set_mining) = signal(false);
+    let (attempts, set_attempts) = signal(0usize);
+    let (elapsed_ms, set_elapsed_ms) = signal(0.0f64);
+    let (found_addr, set_found_addr) = signal(None::<String>);
+    let (error_msg, set_error_msg) = signal(None::<String>);
+    let seed_state = RwSignal::new(0x9e37_79b9_7f4a_7c15u64);
+    let run_id = RwSignal::new(0u64);
+
+    let start_mine = move || {
+        let p = prefix.get_untracked().trim().to_lowercase();
+        set_prefix.set(p.clone());
+        if !is_valid_onion_prefix(&p) {
+            set_error_msg.set(Some(
+                "Use 1–5 base32 characters (a–z, 2–7). Example: sa, dev, tor.".to_string(),
+            ));
+            set_mining.set(false);
+            return;
+        }
+        set_error_msg.set(None);
+        set_found_addr.set(None);
+        set_attempts.set(0);
+        set_elapsed_ms.set(0.0);
+        set_mining.set(true);
+
+        let current_run = run_id.get_untracked().wrapping_add(1);
+        run_id.set(current_run);
+
+        let start_t = web_sys::window()
+            .and_then(|w| w.performance())
+            .map(|perf| perf.now())
+            .unwrap_or(1.0);
+        let init_seed = start_t.to_bits() ^ 0x517c_c1b7_2722_0a95u64;
+        seed_state.set(if init_seed == 0 { 1 } else { init_seed });
+
+        fn step(
+            target_run: u64,
+            run_id: RwSignal<u64>,
+            prefix: String,
+            seed_state: RwSignal<u64>,
+            set_attempts: WriteSignal<usize>,
+            set_elapsed_ms: WriteSignal<f64>,
+            set_found_addr: WriteSignal<Option<String>>,
+            set_mining: WriteSignal<bool>,
+            start_t: f64,
+        ) {
+            if run_id.get_untracked() != target_run {
+                return;
+            }
+            let mut seed = seed_state.get_untracked();
+            let (batch_attempts, hit) = mine_onion_batch(&mut seed, &prefix, 4000);
+            seed_state.set(seed);
+            set_attempts.update(|a| *a += batch_attempts);
+            let now_t = web_sys::window()
+                .and_then(|w| w.performance())
+                .map(|perf| perf.now())
+                .unwrap_or(start_t + 1.0);
+            set_elapsed_ms.set((now_t - start_t).max(0.1));
+
+            if let Some(addr) = hit {
+                set_found_addr.set(Some(addr));
+                set_mining.set(false);
+            } else {
+                set_timeout(
+                    move || {
+                        step(
+                            target_run,
+                            run_id,
+                            prefix,
+                            seed_state,
+                            set_attempts,
+                            set_elapsed_ms,
+                            set_found_addr,
+                            set_mining,
+                            start_t,
+                        );
+                    },
+                    std::time::Duration::from_millis(0),
+                );
+            }
+        }
+
+        step(
+            current_run,
+            run_id,
+            p,
+            seed_state,
+            set_attempts,
+            set_elapsed_ms,
+            set_found_addr,
+            set_mining,
+            start_t,
+        );
+    };
+
+    view! {
+        <section class="recent-posts lab-section" aria-labelledby="onion-miner-heading">
+            <div class="section-row-head">
+                <h2 id="onion-miner-heading">"Vanity .onion miner"</h2>
+                <span class="lab-badge">"In-browser Wasm demo"</span>
+            </div>
+            <p class="section-note">
+                "Inspired by mining v3 .onion prefixes with mkp224o. Enter 1–5 base32 characters (a–z, 2–7) to benchmark a simulated Tor v3 address search right in WebAssembly."
+            </p>
+            <div class="miner-controls">
+                <input
+                    type="text"
+                    class="lab-input miner-input"
+                    maxlength="5"
+                    aria-label="Desired .onion prefix"
+                    prop:value=move || prefix.get()
+                    on:input=move |ev| set_prefix.set(event_target_value(&ev))
+                />
+                <button
+                    type="button"
+                    class="lab-btn"
+                    on:click=move |_| {
+                        if mining.get_untracked() {
+                            run_id.update(|r| *r = r.wrapping_add(1));
+                            set_mining.set(false);
+                        } else {
+                            start_mine();
+                        }
+                    }
+                >
+                    {move || if mining.get() { "Stop" } else { "Mine prefix" }}
+                </button>
+            </div>
+            {move || error_msg.get().map(|msg| view! { <p class="lab-error">{msg}</p> })}
+            {move || {
+                let p = prefix.get();
+                let trimmed = p.trim();
+                let len = trimmed.len();
+                (len > 0).then(|| {
+                    let exp = expected_attempts(len);
+                    let count = attempts.get();
+                    let ms = elapsed_ms.get();
+                    let measured_rate = if count > 0 && ms > 0.0 {
+                        (count as f64) / (ms / 1000.0)
+                    } else {
+                        250_000.0
+                    };
+                    let wasm_est = format_duration_secs((exp as f64) / measured_rate);
+                    let native_est = format_duration_secs((exp as f64) / 500_000.0);
+                    let exp_str = format_with_commas(exp);
+                    view! {
+                        <div class="miner-predict">
+                            <div class="miner-predict-item">
+                                <span class="miner-predict-label">"Odds"</span>
+                                <span class="miner-predict-val">{format!("1 in {}", exp_str)}</span>
+                            </div>
+                            <div class="miner-predict-item">
+                                <span class="miner-predict-label">"Avg. attempts"</span>
+                                <span class="miner-predict-val">{format!("~{}", exp_str)}</span>
+                            </div>
+                            <div class="miner-predict-item">
+                                <span class="miner-predict-label">"Est. time (Wasm)"</span>
+                                <span class="miner-predict-val">{wasm_est}</span>
+                            </div>
+                            <div class="miner-predict-item">
+                                <span class="miner-predict-label">"Est. time (mkp224o)"</span>
+                                <span class="miner-predict-val">{native_est}</span>
+                            </div>
+                        </div>
+                    }
+                })
+            }}
+            {move || {
+                let count = attempts.get();
+                let ms = elapsed_ms.get();
+                let rate = if ms > 0.0 { ((count as f64) / (ms / 1000.0)) as u64 } else { 0 };
+                let hit = found_addr.get();
+                let p_len = prefix.get().trim().len();
+                (count > 0 || hit.is_some()).then(|| view! {
+                    <div class="miner-output">
+                        <div class="miner-stats">
+                            {format!("{} attempts · {:.0} ms · ~{}/s", format_with_commas(count as u64), ms, format_with_commas(rate))}
+                        </div>
+                        {hit.map(|addr| {
+                            let split = p_len.min(addr.len());
+                            let head = addr[..split].to_string();
+                            let tail = addr[split..].to_string();
+                            view! {
+                                <div class="miner-result">
+                                    <code><strong class="miner-match">{head}</strong>{tail}</code>
+                                </div>
+                            }
+                        })}
+                    </div>
+                })
+            }}
+        </section>
+    }
+}
+
 // ─────────────────────────────
 // HOME (/)
 // ─────────────────────────────
@@ -560,6 +817,8 @@ fn Home() -> impl IntoView {
                 </div>
             </div>
         </section>
+
+        <AskPortfolio/>
 
         <section class="recent-posts">
             <div class="section-row-head">
@@ -989,6 +1248,8 @@ fn ProjectPage() -> impl IntoView {
                                             .collect_view()}
                                     </ul>
                                 </div>
+
+                                {(p.id == "encrypted-chat").then(|| view! { <VanityOnionMiner/> })}
 
                                 {(!p.images.is_empty())
                                     .then(|| view! {
