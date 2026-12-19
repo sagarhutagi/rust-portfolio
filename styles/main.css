@@ -61,9 +61,20 @@ body {
     background: var(--page-bg);
     color: var(--fg);
     padding-bottom: 1px;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 2;
 }
 
 ::-moz-selection {
@@ -104,6 +115,31 @@ hr {
 
 img {
     max-width: 100%;
+    animation: imgFadeIn 0.28s ease-out;
+}
+
+@keyframes imgFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-anim {
+    animation: pageFadeIn 0.22s ease-out;
 }
 
 a img {
@@ -180,7 +216,6 @@ code {
     background: var(--sheet-bg);
     margin: 0 auto;
     padding: 90px 120px;
-    transition: background-color 0.2s ease;
 }
 
 .header {
@@ -257,6 +292,12 @@ code {
 
 .theme-toggle:hover {
     color: var(--link);
+}
+
+.theme-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 
@@ -765,6 +806,47 @@ code {
 
 .footer a:hover {
     color: var(--heading);
+}
+
+.scroll-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    background: var(--sheet-bg);
+    color: var(--muted-2);
+    border: 1px solid var(--rule);
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.scroll-top.visible {
+    opacity: 0.9;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.scroll-top:hover {
+    color: var(--heading);
+    border-color: var(--muted-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    img,
+    .content-anim {
+        animation: none;
+    }
+
+    .scroll-top {
+        transition: none;
+    }
 }
 
 

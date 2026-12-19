@@ -6,6 +6,9 @@ use leptos_router::{
     hooks::{use_location, use_params_map},
     ParamSegment, StaticSegment,
 };
+use wasm_bindgen::closure::Closure;
+use wasm_bindgen::prelude::*;
+use wasm_bindgen::JsCast;
 
 use crate::data::{
     achievements, blog_json_ld, blog_posts, collection_json_ld, currently_exploring, experiences,
@@ -18,6 +21,92 @@ fn scroll_to_top() {
     if let Some(window) = web_sys::window() {
         window.scroll_to_with_x_and_y(0.0, 0.0);
     }
+}
+
+#[wasm_bindgen(inline_js = "
+export function run_theme_transition(x, y, btn, apply) {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof document.startViewTransition !== 'function') {
+        apply();
+        return;
+    }
+    let cx = x;
+    let cy = y;
+    if ((cx === 0 && cy === 0) && btn && typeof btn.getBoundingClientRect === 'function') {
+        const rect = btn.getBoundingClientRect();
+        cx = rect.left + rect.width / 2;
+        cy = rect.top + rect.height / 2;
+    }
+    const maxRadius = Math.hypot(
+        Math.max(cx, window.innerWidth - cx),
+        Math.max(cy, window.innerHeight - cy)
+    );
+    const transition = document.startViewTransition(() => {
+        apply();
+    });
+    if (btn && typeof btn.animate === 'function') {
+        btn.animate(
+            [
+                { transform: 'scale(1)' },
+                { transform: 'scale(0.88)', offset: 0.25 },
+                { transform: 'scale(1.1)', offset: 0.6 },
+                { transform: 'scale(1)' }
+            ],
+            {
+                duration: 450,
+                easing: 'ease-out'
+            }
+        );
+        const icon = btn.querySelector('.theme-icon');
+        if (icon && typeof icon.animate === 'function') {
+            icon.animate(
+                [
+                    { transform: 'rotate(-90deg) scale(0.72)', opacity: 0.4 },
+                    { transform: 'rotate(0deg) scale(1)', opacity: 1 }
+                ],
+                {
+                    duration: 380,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                }
+            );
+        }
+    }
+    const ring = document.createElement('span');
+    ring.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:0;height:0;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border:2px solid rgba(128,128,128,0.45);box-shadow:0 0 24px rgba(128,128,128,0.2);`;
+    document.body.appendChild(ring);
+    const ringAnim = ring.animate(
+        [
+            { width: '0px', height: '0px', opacity: 0.8 },
+            { width: `${maxRadius * 2}px`, height: `${maxRadius * 2}px`, opacity: 0 }
+        ],
+        {
+            duration: 1150,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+        }
+    );
+    ringAnim.onfinish = () => ring.remove();
+    transition.ready.then(() => {
+        document.documentElement.animate(
+            [
+                { clipPath: `circle(0px at ${cx}px ${cy}px)` },
+                { clipPath: `circle(${maxRadius}px at ${cx}px ${cy}px)` }
+            ],
+            {
+                duration: 1150,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                pseudoElement: '::view-transition-new(root)'
+            }
+        );
+    }).catch(() => {});
+}
+")]
+extern "C" {
+    fn run_theme_transition(
+        x: f64,
+        y: f64,
+        btn: Option<web_sys::Element>,
+        apply: &JsValue,
+    );
 }
 
 #[derive(Clone, Copy)]
@@ -89,29 +178,58 @@ fn SiteHeader() -> impl IntoView {
                     class="theme-toggle"
                     aria-label=move || if is_dark.get() { "Switch to light mode" } else { "Switch to dark mode" }
                     title=move || if is_dark.get() { "Switch to light mode" } else { "Switch to dark mode" }
-                    on:click=move |_| is_dark.update(|d| *d = !*d)
+                    on:click=move |ev: web_sys::MouseEvent| {
+                        let btn = ev
+                            .current_target()
+                            .and_then(|t| t.dyn_into::<web_sys::Element>().ok());
+                        let x = ev.client_x() as f64;
+                        let y = ev.client_y() as f64;
+                        let apply = Closure::once_into_js(move || {
+                            let next_dark = !is_dark.get_untracked();
+                            is_dark.set(next_dark);
+                            if let Some(doc) = web_sys::window().and_then(|w| w.document()) {
+                                if let Some(root) = doc.document_element() {
+                                    let _ = root.set_attribute(
+                                        "data-theme",
+                                        if next_dark { "dark" } else { "light" },
+                                    );
+                                }
+                                if let Ok(Some(bg)) = doc.query_selector(".page-bg") {
+                                    let class_name = if next_dark {
+                                        "page-bg theme-dark"
+                                    } else {
+                                        "page-bg"
+                                    };
+                                    let _ = bg.set_attribute("class", class_name);
+                                }
+                            }
+                        });
+                        run_theme_transition(x, y, btn, &apply);
+                    }
                 >
-                    {move || if is_dark.get() {
-                        view! {
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="12" r="5"/>
-                                <path d="M12 2v2"/>
-                                <path d="M12 20v2"/>
-                                <path d="m4.93 4.93 1.41 1.41"/>
-                                <path d="m17.66 17.66 1.41 1.41"/>
-                                <path d="M2 12h2"/>
-                                <path d="M20 12h2"/>
-                                <path d="m6.34 17.66-1.41 1.41"/>
-                                <path d="m19.07 4.93-1.41 1.41"/>
-                            </svg>
-                        }.into_any()
-                    } else {
-                        view! {
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                            </svg>
-                        }.into_any()
-                    }}
+                    <span class="theme-icon">
+                        {move || if is_dark.get() {
+                            view! {
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="5"/>
+                                    <path d="M12 2v2"/>
+                                    <path d="M12 20v2"/>
+                                    <path d="m4.93 4.93 1.41 1.41"/>
+                                    <path d="m17.66 17.66 1.41 1.41"/>
+                                    <path d="M2 12h2"/>
+                                    <path d="M20 12h2"/>
+                                    <path d="m6.34 17.66-1.41 1.41"/>
+                                    <path d="m19.07 4.93-1.41 1.41"/>
+                                </svg>
+                            }.into_any()
+                        } else {
+                            view! {
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                                </svg>
+                            }.into_any()
+                        }}
+                    </span>
                 </button>
             </nav>
         </header>
@@ -137,6 +255,56 @@ fn SiteFooter() -> impl IntoView {
 // ─────────────────────────────
 
 #[component]
+fn PageEffects() -> impl IntoView {
+    let location = use_location();
+    Effect::new(move |_| {
+        let _ = location.pathname.get();
+        if let Some(doc) = web_sys::window().and_then(|w| w.document()) {
+            if let Ok(Some(main)) = doc.query_selector("main.content") {
+                if let Ok(html_el) = main.dyn_into::<web_sys::HtmlElement>() {
+                    let _ = html_el.class_list().remove_1("content-anim");
+                    let _ = html_el.offset_width();
+                    let _ = html_el.class_list().add_1("content-anim");
+                }
+            }
+        }
+    });
+    ()
+}
+
+#[component]
+fn ScrollToTopButton() -> impl IntoView {
+    let visible = RwSignal::new(false);
+
+    let _handle = window_event_listener(ev::scroll, move |_| {
+        if let Some(w) = web_sys::window() {
+            if let Ok(y) = w.scroll_y() {
+                visible.set(y > 320.0);
+            }
+        }
+    });
+
+    view! {
+        <button
+            type="button"
+            class=move || if visible.get() { "scroll-top visible" } else { "scroll-top" }
+            aria-label="Scroll to top"
+            title="Scroll to top"
+            on:click=move |_| {
+                if let Some(w) = web_sys::window() {
+                    let opts = web_sys::ScrollToOptions::new();
+                    opts.set_top(0.0);
+                    opts.set_behavior(web_sys::ScrollBehavior::Smooth);
+                    w.scroll_to_with_scroll_to_options(&opts);
+                }
+            }
+        >
+            "↑ top"
+        </button>
+    }
+}
+
+#[component]
 pub fn App() -> impl IntoView {
     provide_meta_context();
 
@@ -159,6 +327,7 @@ pub fn App() -> impl IntoView {
             <Router>
                 <section class="container wrap">
                     <SiteHeader/>
+                    <PageEffects/>
                     <main class="content">
                         <Routes fallback=|| view! { <NotFound/> }>
                             <Route path=StaticSegment("") view=Home/>
@@ -180,6 +349,7 @@ pub fn App() -> impl IntoView {
                     </main>
                 </section>
                 <SiteFooter/>
+                <ScrollToTopButton/>
             </Router>
         </div>
     }
@@ -266,7 +436,7 @@ fn Home() -> impl IntoView {
                 <p>
                     "I'm a Computer Science and AI/ML student at "
                     <a href=UNIVERSITY_URL target="_blank" rel="noopener noreferrer">{UNIVERSITY_NAME}</a>
-                    ", Bengaluru. I spend a lot of my time exploring technology, building things, and occasionally going down rabbit holes I didn't plan to."
+                    ", Bengaluru. Outside of tech, I'm usually learning Spanish, playing badminton, watching series/movies, and talking to interesting people. I spend a lot of my time exploring technology, building things, and occasionally going down rabbit holes I didn't plan to."
                 </p>
                 <p>
                     "I've been using Linux and open-source software for years. I enjoy exploring different Linux distributions, understanding what's happening under the hood, and figuring out how things work rather than just using them."
@@ -286,7 +456,7 @@ fn Home() -> impl IntoView {
                 <p>
                     "I occasionally write about "
                     <A href="/writing">"open source, technology, events"</A>
-                    ", and things I find interesting along the way. Outside of tech, I'm usually learning Spanish, playing badminton, watching series/movies, and talking to interesting people."
+                    ", and things I find interesting along the way."
                 </p>
                 <p>
                     <em>{format!("Last updated on {}.", LAST_UPDATED)}</em>
