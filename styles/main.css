@@ -391,6 +391,39 @@ code {
     color: #dddddd;
 }
 
+.slideshow-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 999px;
+}
+
+.slideshow-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.slideshow-dot:hover {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.slideshow-dot.active {
+    background: rgba(255, 255, 255, 0.96);
+    transform: scale(1.2);
+}
+
 
 /* ─────────────────────────────
    RECENT POSTS & COMPACT LISTS

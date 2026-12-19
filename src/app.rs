@@ -494,6 +494,24 @@ fn Home() -> impl IntoView {
                         }
                     })
                     .collect_view()}
+                <div class="slideshow-dots" role="tablist" aria-label="Slide selector">
+                    {(0..slide_count)
+                        .map(|i| {
+                            view! {
+                                <button
+                                    type="button"
+                                    class=move || if slide_idx.get() == i { "slideshow-dot active" } else { "slideshow-dot" }
+                                    aria-label=format!("Show photo {} of {}", i + 1, slide_count)
+                                    aria-selected=move || if slide_idx.get() == i { "true" } else { "false" }
+                                    on:click=move |ev: web_sys::MouseEvent| {
+                                        ev.stop_propagation();
+                                        set_slide_idx.set(i);
+                                    }
+                                />
+                            }
+                        })
+                        .collect_view()}
+                </div>
             </div>
         </section>
 
