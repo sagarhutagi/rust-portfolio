@@ -76,6 +76,15 @@ Note: These represent active areas of study and experimentation rather than clai
 
 ---
 
+## Courses & Certificates
+- **Sigma 8.0 — Complete Development, DSA & Aptitude** (Completed · Apna College): https://www.apnacollege.in/course/sigma-8
+- **Machine Learning Specialization** (Apr 2026 · DeepLearning.AI & Stanford Online / Coursera · ID: `Y9MLT5AA442V`): https://www.coursera.org/account/accomplishments/specialization/Y9MLT5AA442V
+- **Unsupervised Learning, Recommenders, Reinforcement Learning** (Apr 2026 · DeepLearning.AI & Stanford Online / Coursera · ID: `KKNMN1JWUDOI`): https://www.coursera.org/account/accomplishments/verify/KKNMN1JWUDOI
+- **Advanced Learning Algorithms** (Feb 2026 · DeepLearning.AI & Stanford Online / Coursera · ID: `BTEP7204DADM`): https://www.coursera.org/account/accomplishments/verify/BTEP7204DADM
+- **Supervised Machine Learning: Regression and Classification** (Dec 2025 · DeepLearning.AI & Stanford Online / Coursera · ID: `XCUSU6LN4PHQ`): https://www.coursera.org/account/accomplishments/verify/XCUSU6LN4PHQ
+
+---
+
 ## Projects (Ranked Best to Earliest)
 
 ### 1. PGP Encrypted Chat App

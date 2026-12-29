@@ -59,5 +59,12 @@ Computer Science and AI/ML undergraduate at PES University, Bengaluru. Long-time
 - [Leadership] [Kodikon 6.0](https://www.embrionepes.in/kodikon-6) — Hosted Kodikon 6.0 with The Embrione team and led the tech team as Tech Head.
 - [Award] Delta Time Game Jam — 1st in Art, 3rd overall (*9 Lives*).
 
+## Courses & Certificates
+- [Course] [Sigma 8.0 — Complete Development, DSA & Aptitude](https://www.apnacollege.in/course/sigma-8) — Apna College (Completed)
+- [Specialization] [Machine Learning Specialization](https://www.coursera.org/account/accomplishments/specialization/Y9MLT5AA442V) — DeepLearning.AI & Stanford Online (Apr 2026)
+- [Course] [Unsupervised Learning, Recommenders, Reinforcement Learning](https://www.coursera.org/account/accomplishments/verify/KKNMN1JWUDOI) — DeepLearning.AI & Stanford Online (Apr 2026)
+- [Course] [Advanced Learning Algorithms](https://www.coursera.org/account/accomplishments/verify/BTEP7204DADM) — DeepLearning.AI & Stanford Online (Feb 2026)
+- [Course] [Supervised Machine Learning: Regression and Classification](https://www.coursera.org/account/accomplishments/verify/XCUSU6LN4PHQ) — DeepLearning.AI & Stanford Online (Dec 2025)
+
 ## Writing
 - [My First FOSS Event: IndiaFOSS ‘26](https://sagarhutagi.tech/blog/my-first-foss-event-indiafoss-26) (2026-10-02)

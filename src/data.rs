@@ -223,6 +223,61 @@ pub fn achievements() -> Vec<Achievement> {
     ]
 }
 
+#[derive(Clone, Copy)]
+pub struct Certificate {
+    pub title: &'static str,
+    pub issuer: &'static str,
+    pub date: &'static str,
+    pub kind: &'static str,
+    pub credential_id: Option<&'static str>,
+    pub url: &'static str,
+}
+
+pub fn certificates() -> Vec<Certificate> {
+    vec![
+        Certificate {
+            title: "Sigma 8.0 — Complete Development, DSA & Aptitude",
+            issuer: "Apna College",
+            date: "Completed",
+            kind: "Course",
+            credential_id: None,
+            url: "https://www.apnacollege.in/course/sigma-8",
+        },
+        Certificate {
+            title: "Machine Learning Specialization",
+            issuer: "DeepLearning.AI & Stanford Online (Coursera)",
+            date: "Apr 2026",
+            kind: "Specialization",
+            credential_id: Some("Y9MLT5AA442V"),
+            url: "https://www.coursera.org/account/accomplishments/specialization/Y9MLT5AA442V",
+        },
+        Certificate {
+            title: "Unsupervised Learning, Recommenders, Reinforcement Learning",
+            issuer: "DeepLearning.AI & Stanford Online (Coursera)",
+            date: "Apr 2026",
+            kind: "Course",
+            credential_id: Some("KKNMN1JWUDOI"),
+            url: "https://www.coursera.org/account/accomplishments/verify/KKNMN1JWUDOI",
+        },
+        Certificate {
+            title: "Advanced Learning Algorithms",
+            issuer: "DeepLearning.AI & Stanford Online (Coursera)",
+            date: "Feb 2026",
+            kind: "Course",
+            credential_id: Some("BTEP7204DADM"),
+            url: "https://www.coursera.org/account/accomplishments/verify/BTEP7204DADM",
+        },
+        Certificate {
+            title: "Supervised Machine Learning: Regression and Classification",
+            issuer: "DeepLearning.AI & Stanford Online (Coursera)",
+            date: "Dec 2025",
+            kind: "Course",
+            credential_id: Some("XCUSU6LN4PHQ"),
+            url: "https://www.coursera.org/account/accomplishments/verify/XCUSU6LN4PHQ",
+        },
+    ]
+}
+
 #[derive(Clone)]
 pub struct BlogPost {
     pub id: &'static str,

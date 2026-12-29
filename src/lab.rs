@@ -1,4 +1,6 @@
-use crate::data::{achievements, blog_posts, currently_exploring, experiences, projects};
+use crate::data::{
+    achievements, blog_posts, certificates, currently_exploring, experiences, projects,
+};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct SearchResult {
@@ -166,6 +168,27 @@ pub fn search_portfolio(query: &str) -> Vec<SearchResult> {
                 snippet: a.detail.to_string(),
                 href: None,
                 external_url: a.link,
+                score: s,
+            });
+        }
+    }
+
+    for c in certificates() {
+        let cred = c.credential_id.unwrap_or("");
+        let body = format!("{} {} {} {}", c.issuer, c.date, c.kind, cred);
+        let s = score_fields(
+            &tokens,
+            c.title,
+            &body,
+            &["course", "certificate", "cert", c.kind],
+        );
+        if s > 0 {
+            results.push(SearchResult {
+                kind: c.kind,
+                title: c.title.to_string(),
+                snippet: format!("{} · {}", c.issuer, c.date),
+                href: None,
+                external_url: Some(c.url),
                 score: s,
             });
         }
